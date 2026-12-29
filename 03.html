@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FEFDF5" id="metaThemeColor">
+  <title>دوره مالیات بر ارزش افزوده | حسابینو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --card-bg: #FEFDF5;
+      --bg-alt: #F6F8F2;
+      --card: #FFFFFF;
+      --ink: #0F1C2E;
+      --muted: #5A6475;
+      --lime: #A6E800;
+      --lime-dark: #258442;
+      --emerald: #258442;
+      --emerald-light: #48B865;
+      --navy: #143659;
+      --lavender: #8C9EFF;
+      --border: #E2E8F0;
+      --green-soft: rgba(37, 132, 66, 0.10);
+      --header-bg: rgba(254, 253, 245, 0.90);
+      --shadow-sm: 0 1px 3px rgba(15, 28, 46, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 28, 46, 0.10);
+      --shadow-lg: 0 14px 36px rgba(15, 28, 46, 0.14);
+      --callout-warning-bg: #FFF9EB;
+      --callout-warning-border: #F0DCA8;
+      --callout-warning-text: #7A5B00;
+      --callout-info-bg: #EEF6F2;
+      --callout-info-border: #B8DFC8;
+      --callout-info-text: #1E6B3A;
+      --callout-danger-bg: #FEF2F2;
+      --callout-danger-border: #F5C6C6;
+      --callout-danger-text: #B91C1C;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-main: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --card-bg: #0F1426;
+      --bg-alt: #0B0F1E;
+      --card: #141A2E;
+      --ink: #EEF3FF;
+      --muted: #9AA7C7;
+      --lime: #48B865;
+      --lime-dark: #6EE08A;
+      --emerald: #48B865;
+      --emerald-light: #6EE08A;
+      --navy: #2A639E;
+      --lavender: #3D5FD1;
+      --border: #232C44;
+      --green-soft: rgba(72, 184, 101, 0.14);
+      --header-bg: rgba(15, 20, 38, 0.92);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --callout-warning-bg: #2A2312;
+      --callout-warning-border: #4A3E1A;
+      --callout-warning-text: #E8C96A;
+      --callout-info-bg: #0F2418;
+      --callout-info-border: #1E4A32;
+      --callout-info-text: #7CD69A;
+      --callout-danger-bg: #2A1414;
+      --callout-danger-border: #4A1E1E;
+      --callout-danger-text: #F08A8A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--card-bg);
+      color: var(--ink);
+      line-height: 1.9;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== حباب‌های شناور تزئینی ===== */
+    .deco-circle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transition: background-color 0.35s ease, opacity 0.35s ease;
+      animation: floatSlow 7s ease-in-out infinite;
+      will-change: transform;
+    }
+    .deco-lime { width: 240px; height: 240px; background-color: var(--lime); top: -100px; left: -70px; opacity: 0.35; }
+    .deco-navy { width: 70px; height: 70px; background-color: var(--navy); top: 120px; left: 140px; opacity: 0.5; animation-delay: 1s; }
+    .deco-lavender { width: 140px; height: 140px; background-color: var(--lavender); top: 80px; right: -70px; opacity: 0.35; animation-delay: 2s; }
+    .deco-lime-2 { width: 120px; height: 120px; background-color: var(--lime); bottom: 120px; right: -50px; opacity: 0.30; animation-delay: 1.5s; }
+    .deco-navy-2 { width: 50px; height: 50px; background-color: var(--navy); bottom: 220px; left: 60px; opacity: 0.40; animation-delay: 0.5s; }
+    .deco-lavender-2 { width: 90px; height: 90px; background-color: var(--lavender); top: 55%; left: 15%; opacity: 0.25; animation-delay: 2.5s; }
+    .deco-lime-3 { width: 60px; height: 60px; background-color: var(--lime); top: 30%; right: 8%; opacity: 0.35; animation-delay: 0.8s; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-12px) translateX(8px); }
+    }
+
+    /* ===== PROGRESS BAR ===== */
+    .progress-bar {
+      position: fixed; top: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--lime-dark), var(--navy));
+      z-index: 999; transition: width 0.15s ease-out;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .site-header.scrolled { box-shadow: var(--shadow-md); }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 10px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--ink); flex-shrink: 0;
+    }
+    .brand-logo { width: 54px; height: 44px; display: block; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.3; }
+    .brand-name { font-weight: 900; font-size: 1.1rem; color: var(--ink); letter-spacing: -0.3px; }
+    .brand-sub { font-size: 0.66rem; color: var(--muted); font-weight: 400; }
+
+    .main-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+    .nav-link {
+      font-family: var(--font-main); font-size: 0.8rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      padding: 6px 11px; border-radius: 50px;
+      transition: var(--transition); white-space: nowrap;
+      background: transparent; border: none; cursor: pointer;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--emerald); background: var(--green-soft); }
+    .nav-link.active { font-weight: 700; }
+
+    .menu-toggle {
+      display: none; flex-direction: column; justify-content: center;
+      align-items: center; width: 42px; height: 42px;
+      border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+      background: var(--card); cursor: pointer; gap: 5px;
+      transition: var(--transition);
+    }
+    .menu-toggle span {
+      display: block; width: 20px; height: 2px;
+      background: var(--ink); border-radius: 2px;
+      transition: var(--transition);
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== FLOATING ACTIONS ===== */
+    .floating-actions {
+      position: fixed; bottom: 24px; left: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+      z-index: 95;
+    }
+    .fab {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--card); color: var(--ink);
+      border: 1.5px solid var(--border);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg); transition: var(--transition);
+      text-decoration: none;
+    }
+    .fab:hover { transform: translateY(-3px); border-color: var(--emerald); color: var(--emerald); }
+    .fab svg { width: 21px; height: 21px; }
+    .fab--home { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .fab--home:hover { background: var(--emerald-light); border-color: var(--emerald-light); color: #fff; }
+    .fab .icon-sun { display: none; }
+    html[data-theme="dark"] .fab .icon-sun { display: block; }
+    html[data-theme="dark"] .fab .icon-moon { display: none; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; padding: 64px 0 56px;
+      background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg-alt) 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+    }
+    .hero-logo-box { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .hero-content { flex: 1; min-width: 280px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-soft); color: var(--emerald);
+      font-size: 0.75rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 50px; margin-bottom: 18px;
+      border: 1px solid rgba(37, 132, 66, 0.18);
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px;
+      background: var(--emerald); border-radius: 50%;
+    }
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900; line-height: 1.35;
+      color: var(--ink); letter-spacing: -0.5px; margin-bottom: 12px;
+    }
+    .hero-title .accent { color: var(--emerald); }
+    .hero-desc {
+      font-size: 0.95rem; color: var(--muted);
+      max-width: 560px; margin-bottom: 24px; line-height: 1.95;
+    }
+    .hero-meta {
+      display: flex; align-items: center; gap: 20px;
+      flex-wrap: wrap; font-size: 0.82rem; color: var(--muted);
+    }
+    .hero-meta-item { display: flex; align-items: center; gap: 6px; }
+    .hero-meta-item svg { width: 16px; height: 16px; color: var(--emerald); }
+
+    /* ===== FRAMELESS FLEXIBLE MASCOT ===== */
+    .mascot-stage {
+      flex-shrink: 0;
+      width: 150px;
+      height: 150px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: visible;
+      position: relative;
+      z-index: 5;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mascot-stage--hero { width: 210px; height: 210px; }
+    .mascot-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+      filter: drop-shadow(0 12px 18px rgba(15, 28, 46, 0.12));
+    }
+    html[data-theme="dark"] .mascot-stage svg {
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section-head-text { flex: 1; min-width: 260px; }
+    .section-head .section-subtitle { margin-bottom: 0; }
+
+    /* ===== TOC ===== */
+    .toc-section { padding: 32px 0 12px; position: relative; z-index: 2; }
+    .toc-card {
+      background: var(--card); border-radius: var(--radius-lg);
+      border: 1px solid var(--border); padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px; font-weight: 700;
+      font-size: 1.05rem; color: var(--ink);
+    }
+    .toc-header svg { width: 22px; height: 22px; color: var(--emerald); }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .toc-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      text-decoration: none; color: var(--ink);
+      font-size: 0.84rem; font-weight: 500;
+      transition: var(--transition); border: 1px solid transparent;
+    }
+    .toc-item:hover {
+      background: var(--green-soft);
+      border-color: rgba(37, 132, 66, 0.18);
+      color: var(--emerald);
+    }
+    .toc-num {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; background: var(--green-soft);
+      color: var(--emerald); font-size: 0.7rem; font-weight: 700;
+      border-radius: 8px; margin-top: 1px;
+    }
+
+    /* ===== LESSON SECTIONS ===== */
+    .lesson-section { padding: 52px 0; background: var(--card-bg); position: relative; z-index: 2; }
+    .lesson-section.alt { background: var(--bg-alt); }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; color: var(--emerald);
+      background: var(--green-soft); padding: 5px 14px;
+      border-radius: 50px; margin-bottom: 14px; letter-spacing: 0.3px;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 900; color: var(--ink); margin-bottom: 10px;
+      letter-spacing: -0.4px; line-height: 1.4;
+    }
+    .section-subtitle {
+      font-size: 0.95rem; color: var(--muted);
+      margin-bottom: 32px; max-width: 720px;
+    }
+
+    /* ===== CARDS ===== */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius-md);
+      border: 1px solid var(--border); padding: 24px 22px;
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md); transform: translateY(-3px);
+      border-color: rgba(37, 132, 66, 0.30);
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-soft); display: flex;
+      align-items: center; justify-content: center;
+      margin-bottom: 14px; color: var(--emerald);
+    }
+    .card-icon svg { width: 22px; height: 22px; }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: var(--ink);
+      margin-bottom: 8px; line-height: 1.5;
+    }
+    .card-text { font-size: 0.86rem; color: var(--muted); line-height: 1.9; }
+    .card-text strong { color: var(--ink); font-weight: 600; }
+
+    .info-tile {
+      background: var(--green-soft);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .info-tile--navy { background: rgba(20, 54, 89, 0.06); }
+    .info-tile--gold { background: rgba(184, 134, 11, 0.08); }
+    .info-tile-title { font-weight: 700; margin-bottom: 6px; color: var(--emerald); }
+    .info-tile--navy .info-tile-title { color: var(--navy); }
+    .info-tile--gold .info-tile-title { color: #B8860B; }
+
+    /* ===== EXAMPLE BOX ===== */
+    .example-box {
+      background: var(--bg-alt); border: 1px solid rgba(37, 132, 66, 0.18);
+      border-right: 4px solid var(--emerald); border-radius: var(--radius-sm);
+      padding: 16px 20px; margin-top: 16px;
+      font-size: 0.85rem; color: var(--ink); line-height: 1.9;
+      position: relative;
+    }
+    .example-box::before {
+      content: 'مثال'; position: absolute; top: -10px; right: 16px;
+      background: var(--emerald); color: #fff;
+      font-size: 0.65rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 50px;
+    }
+
+    /* ===== ACCORDION ===== */
+    .accordion {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; margin-top: 20px; background: var(--card);
+    }
+    .accordion-item { border-bottom: 1px solid var(--border); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; width: 100%; padding: 16px 20px;
+      background: transparent; border: none;
+      font-family: var(--font-main); font-size: 0.9rem;
+      font-weight: 600; color: var(--ink); cursor: pointer;
+      transition: var(--transition); text-align: right;
+    }
+    .accordion-header:hover { background: var(--green-soft); }
+    .accordion-header .chevron {
+      width: 18px; height: 18px; color: var(--muted);
+      transition: transform var(--transition); flex-shrink: 0;
+    }
+    .accordion-item.open .accordion-header .chevron { transform: rotate(180deg); }
+    .accordion-item.open .accordion-header { color: var(--emerald); background: var(--green-soft); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .accordion-item.open .accordion-body { max-height: 5000px; }
+    .accordion-inner {
+      padding: 0 20px 20px; font-size: 0.85rem;
+      color: var(--muted); line-height: 1.95;
+    }
+    .accordion-inner strong { color: var(--ink); }
+
+    /* ===== TABLE ===== */
+    .table-wrapper {
+      overflow-x: auto; border-radius: var(--radius-md);
+      border: 1px solid var(--border); margin-top: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.85rem; background: var(--card); min-width: 500px;
+    }
+    thead { background: var(--emerald); color: #fff; }
+    thead th {
+      padding: 14px 18px; font-weight: 600; text-align: right;
+      font-size: 0.8rem; white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 18px; border-bottom: 1px solid var(--border);
+      color: var(--muted); line-height: 1.8;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--green-soft); }
+    tbody td strong { color: var(--ink); font-weight: 600; }
+
+    /* ===== CALLOUT ===== */
+    .callout {
+      display: flex; gap: 14px; padding: 18px 20px;
+      border-radius: var(--radius-md); margin: 20px 0;
+      font-size: 0.86rem; line-height: 1.9;
+    }
+    .callout--warning {
+      background: var(--callout-warning-bg);
+      border: 1px solid var(--callout-warning-border);
+      color: var(--callout-warning-text);
+    }
+    .callout--info {
+      background: var(--callout-info-bg);
+      border: 1px solid var(--callout-info-border);
+      color: var(--callout-info-text);
+    }
+    .callout--danger {
+      background: var(--callout-danger-bg);
+      border: 1px solid var(--callout-danger-border);
+      color: var(--callout-danger-text);
+    }
+    .callout-icon { flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px; }
+    .callout-icon svg { width: 22px; height: 22px; }
+    .callout strong { color: inherit; }
+
+    /* ===== FEATURE LIST ===== */
+    .feature-list { list-style: none; padding: 0; margin-top: 10px; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 8px 0; font-size: 0.85rem; color: var(--muted);
+      line-height: 1.85;
+    }
+    .feature-list li svg {
+      width: 16px; height: 16px; color: var(--emerald);
+      flex-shrink: 0; margin-top: 6px;
+    }
+
+    /* ===== FORMULA BOX ===== */
+    .formula-box {
+      background: linear-gradient(135deg, #13161C 0%, #1A2332 100%);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 20px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 2;
+    }
+    html[data-theme="dark"] .formula-box {
+      background: linear-gradient(135deg, #1A212B 0%, #0F1419 100%);
+      border: 1px solid var(--border);
+    }
+    .formula-box .formula-accent { color: var(--emerald-light); }
+
+    /* ===== CHAIN STEPS ===== */
+    .chain-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 20px; }
+    .chain-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      position: relative;
+    }
+    .chain-step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--emerald); color: #fff;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .chain-step-title { font-weight: 700; color: var(--ink); font-size: 0.9rem; margin-bottom: 6px; }
+    .chain-step-text { font-size: 0.82rem; color: var(--muted); line-height: 1.85; }
+
+    /* ===== TAKEAWAYS ===== */
+    .takeaways {
+      background: linear-gradient(135deg, #13161C 0%, #1A2332 100%);
+      border-radius: var(--radius-lg); padding: 36px 32px;
+      color: #fff; margin-top: 40px;
+    }
+    .takeaways-title {
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px; color: #fff;
+    }
+    .takeaways-title svg { width: 24px; height: 24px; color: var(--emerald-light); }
+    .takeaways-list {
+      list-style: none; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .takeaways-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.83rem; color: rgba(255, 255, 255, 0.82);
+      line-height: 1.8; padding: 8px 0;
+    }
+    .takeaways-list li::before {
+      content: '✓'; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px;
+      background: rgba(72, 184, 101, 0.2);
+      color: var(--emerald-light); font-size: 0.65rem; font-weight: 700;
+      border-radius: 6px; margin-top: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #0B0E13; color: rgba(255, 255, 255, 0.6);
+      padding: 40px 0 30px; text-align: center;
+      font-size: 0.8rem; line-height: 1.9;
+      border-top: 1px solid #1A212B;
+      position: relative; z-index: 2;
+    }
+    .footer-brand {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .footer-brand svg { width: 42px; height: 36px; }
+    .footer-brand span { font-weight: 700; font-size: 1rem; color: #fff; }
+    .footer-note { max-width: 620px; margin: 0 auto 16px; color: rgba(255, 255, 255, 0.45); }
+    .footer-divider { width: 60px; height: 2px; background: var(--emerald); margin: 20px auto; border-radius: 2px; opacity: 0.6; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .main-nav {
+        display: none; position: absolute; top: 100%; right: 0; left: 0;
+        background: var(--card); flex-direction: column;
+        align-items: stretch; padding: 12px 16px 18px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md); gap: 2px;
+      }
+      .main-nav.open { display: flex; }
+      .nav-link { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.88rem; }
+      .menu-toggle { display: flex; }
+      .header-inner { position: relative; }
+      .hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-meta { justify-content: center; }
+      .hero-badge { margin-left: auto; margin-right: auto; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 14.5px; }
+      .container { padding: 0 16px; }
+      .hero { padding: 40px 0 36px; }
+      .toc-card { padding: 20px 18px; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+      .takeaways { padding: 26px 20px; }
+      .takeaways-list { grid-template-columns: 1fr; }
+      .section-title { font-size: 1.35rem; }
+      .accordion-header { font-size: 0.82rem; padding: 14px 16px; }
+      .accordion-inner { padding: 0 16px 16px; font-size: 0.8rem; }
+      table { font-size: 0.78rem; }
+      thead th, tbody td { padding: 10px 12px; }
+      .floating-actions { bottom: 16px; left: 16px; }
+      .fab { width: 44px; height: 44px; }
+      .section-head { flex-direction: column-reverse; align-items: center; text-align: center; }
+      .mascot-stage { width: 128px; height: 128px; }
+      .mascot-stage--hero { width: 170px; height: 170px; }
+      .chain-steps { grid-template-columns: 1fr; }
+      .deco-lime { width: 160px; height: 160px; top: -70px; left: -50px; }
+      .deco-navy { width: 50px; height: 50px; top: 90px; left: 90px; }
+      .deco-lavender { width: 100px; height: 100px; top: 60px; right: -50px; }
+      .deco-lime-2 { width: 80px; height: 80px; bottom: 80px; right: -30px; }
+      .deco-navy-2 { width: 36px; height: 36px; bottom: 160px; left: 30px; }
+      .deco-lavender-2 { width: 60px; height: 60px; }
+      .deco-lime-3 { width: 40px; height: 40px; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-on-scroll {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-on-scroll.animated { opacity: 1; transform: translateY(0); }
+
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar" role="progressbar" aria-hidden="true"></div>
+
+  <!-- حباب‌های شناور تزئینی -->
+  <div class="deco-circle deco-lime"></div>
+  <div class="deco-circle deco-navy"></div>
+  <div class="deco-circle deco-lavender"></div>
+  <div class="deco-circle deco-lime-2"></div>
+  <div class="deco-circle deco-navy-2"></div>
+  <div class="deco-circle deco-lavender-2"></div>
+  <div class="deco-circle deco-lime-3"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="حسابینو - صفحه اصلی">
+        <svg class="brand-logo" viewBox="0 0 320 250" role="img" aria-label="لوگوی حسابینو">
+          <defs>
+            <path id="hesabino-tile-hq" d="M 0,-45 C 12.2,-45 19.5,-37.8 27.2,-30 L 44.5,-12.7 C 47,-10.2 47,-6.2 44.5,-3.7 L 3.8,37 C 1.7,39.1 -1.7,39.1 -3.8,37 L -44.5,-3.7 C -47,-6.2 -47,-10.2 -44.5,-12.7 L -27.2,-30 C -19.5,-37.8 -12.2,-45 0,-45 Z" />
+            <linearGradient id="hqTopGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#262B35"/><stop offset="100%" stop-color="#13161C"/></linearGradient>
+            <linearGradient id="hqLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#48B865"/><stop offset="100%" stop-color="#258442"/></linearGradient>
+            <linearGradient id="hqRightGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#143659"/><stop offset="100%" stop-color="#091B30"/></linearGradient>
+          </defs>
+          <g transform="translate(160, 96)">
+            <g transform="translate(0, -47)">
+              <use href="#hesabino-tile-hq" fill="url(#hqTopGrad)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+              <path d="M 0,-12.5 V 6.5 M -9.5,-3 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(-47, 0) rotate(-90)">
+              <use href="#hesabino-tile-hq" fill="url(#hqLeftGrad)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+            </g>
+            <g transform="translate(-50, 0)">
+              <path d="M -7,-7 L 7,7 M 7,-7 L -7,7" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(47, 0) rotate(90)">
+              <use href="#hesabino-tile-hq" fill="url(#hqRightGrad)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+            </g>
+            <g transform="translate(50, 0)">
+              <path d="M -9.5,0 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="0" cy="-8.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="0" cy="8.5" r="2.6" fill="#FFFFFF" />
+            </g>
+          </g>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">حسابینو</span>
+          <span class="brand-sub">آموزش مالیات و حسابداری</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
+        <a href="#section-intro" class="nav-link">مقدمه</a>
+        <a href="#section-history" class="nav-link">تاریخچه</a>
+        <a href="#section-types" class="nav-link">انواع مالیات</a>
+        <a href="#section-cycle" class="nav-link">چرخه ارزش افزوده</a>
+        <a href="#section-scope" class="nav-link">محدوده اجرا</a>
+        <a href="#section-supply" class="nav-link">عرضه کالا</a>
+        <a href="#section-self" class="nav-link">عرضه به خود</a>
+        <a href="#section-taxpayer" class="nav-link">مؤدی</a>
+        <a href="#section-barter" class="nav-link">معاوضه</a>
+        <a href="#section-date" class="nav-link">تاریخ تعلق</a>
+        <a href="#section-summary" class="nav-link">جمع‌بندی</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="باز و بسته کردن منو" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== FLOATING ACTIONS ===== -->
+  <div class="floating-actions">
+    <a href="index.html" class="fab fab--home" aria-label="بازگشت به منوی اصلی" title="بازگشت به منوی اصلی">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </a>
+    <button class="fab" id="themeToggle" aria-label="تغییر تم شب و روز" title="تغییر تم">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-logo-box">
+        <svg width="130" height="102" viewBox="0 0 320 250" role="img" aria-label="لوگوی حسابینو">
+          <defs>
+            <path id="hero-tile" d="M 0,-45 C 12.2,-45 19.5,-37.8 27.2,-30 L 44.5,-12.7 C 47,-10.2 47,-6.2 44.5,-3.7 L 3.8,37 C 1.7,39.1 -1.7,39.1 -3.8,37 L -44.5,-3.7 C -47,-6.2 -47,-10.2 -44.5,-12.7 L -27.2,-30 C -19.5,-37.8 -12.2,-45 0,-45 Z" />
+            <linearGradient id="heroTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#262B35"/><stop offset="100%" stop-color="#13161C"/></linearGradient>
+            <linearGradient id="heroLeft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#48B865"/><stop offset="100%" stop-color="#258442"/></linearGradient>
+            <linearGradient id="heroRight" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#143659"/><stop offset="100%" stop-color="#091B30"/></linearGradient>
+          </defs>
+          <g transform="translate(160, 96)">
+            <g transform="translate(0, -47)">
+              <use href="#hero-tile" fill="url(#heroTop)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+              <path d="M 0,-12.5 V 6.5 M -9.5,-3 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(-47, 0) rotate(-90)">
+              <use href="#hero-tile" fill="url(#heroLeft)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+            </g>
+            <g transform="translate(-50, 0)">
+              <path d="M -7,-7 L 7,7 M 7,-7 L -7,7" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(47, 0) rotate(90)">
+              <use href="#hero-tile" fill="url(#heroRight)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+            </g>
+            <g transform="translate(50, 0)">
+              <path d="M -9.5,0 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="0" cy="-8.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="0" cy="8.5" r="2.6" fill="#FFFFFF" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-badge">جلسه سوم مینی‌دوره</span>
+        <h1 class="hero-title">
+          مالیات بر <span class="accent">ارزش افزوده</span><br>
+          از صفر تا صد
+        </h1>
+        <p class="hero-desc">
+          توی این جلسه می‌خوایم کل ماجرای مالیات بر ارزش افزوده رو با زبان ساده و خودمونی یاد بگیریم. از تاریخچه قانون دائمی و انواع مالیات، تا چرخه محاسبه با مثال عددی، محدوده اجرا، عرضه کالا، عرضه به خود، مؤدی، معاوضه و تاریخ تعلق.
+        </p>
+        <div class="hero-meta">
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ۱۰ بخش اصلی
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            ۲۰ سرفصل
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            سطح مقدماتی
+          </span>
+        </div>
+      </div>
+
+      <div class="mascot-stage mascot-stage--hero" data-pose="waveJump" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ===== TOC ===== -->
+  <section class="toc-section container">
+    <div class="toc-card animate-on-scroll">
+      <div class="toc-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        فهرست مطالب جلسه سوم
+      </div>
+      <div class="toc-grid">
+        <a href="#s1" class="toc-item"><span class="toc-num">۱</span>آشنایی با مالیات بر ارزش افزوده</a>
+        <a href="#s2" class="toc-item"><span class="toc-num">۲</span>تاریخچه قانون در ایران</a>
+        <a href="#s3" class="toc-item"><span class="toc-num">۳</span>مالیات مستقیم و غیرمستقیم</a>
+        <a href="#s4" class="toc-item"><span class="toc-num">۴</span>چرخه مالیات بر ارزش افزوده</a>
+        <a href="#s5" class="toc-item"><span class="toc-num">۵</span>محدوده اجرای قانون</a>
+        <a href="#s6" class="toc-item"><span class="toc-num">۶</span>اصل مقصد</a>
+        <a href="#s7" class="toc-item"><span class="toc-num">۷</span>مفهوم عرضه کالا</a>
+        <a href="#s8" class="toc-item"><span class="toc-num">۸</span>عرضه کالا به خود</a>
+        <a href="#s9" class="toc-item"><span class="toc-num">۹</span>مؤدی در مالیات مستقیم و ارزش افزوده</a>
+        <a href="#s10" class="toc-item"><span class="toc-num">۱۰</span>معاوضه کالا و خدمات</a>
+        <a href="#s11" class="toc-item"><span class="toc-num">۱۱</span>تاریخ تعلق مالیات و عوارض</a>
+        <a href="#s12" class="toc-item"><span class="toc-num">۱۲</span>سامانه مؤدیان و صورتحساب</a>
+        <a href="#s13" class="toc-item"><span class="toc-num">۱۳</span>مهلت ارسال صورتحساب</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: INTRO ===== -->
+  <section class="lesson-section" id="section-intro">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش اول</span>
+          <h2 class="section-title">آشنایی با مالیات بر ارزش افزوده</h2>
+          <p class="section-subtitle">اولش باید بفهمیم اصلاً مالیات بر ارزش افزوده چیه و چرا به درد ما می‌خوره.</p>
+        </div>
+        <div class="mascot-stage" data-pose="introBottle" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s1" style="margin-bottom:24px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+        </div>
+        <h3 class="card-title">۱. آشنایی با مالیات بر ارزش افزوده — از یه بطری آب شروع کنیم</h3>
+        <p class="card-text">
+          فرض کن رفتی سوپرمارکت و یه بطری آب معدنی خریدی. روی بطری نوشته شده: «قیمت با احتساب مالیات بر ارزش افزوده: ۱۰۰۰۰ تومان». حالا ممکنه این سؤال برات پیش بیاد که چه مقدار از این مبلغ مربوط به مالیات بر ارزش افزوده است و چه مقدارش قیمت خود کالا محسوب می‌شه؟
+        </p>
+        <p class="card-text" style="margin-top:10px;">
+          این موضوع فقط برای مصرف‌کنندگان مهم نیست. اگر فروشنده، خریدار، دانشجوی حسابداری، حسابدار، مدیر مالی یا مدیرعامل یک شرکت باشی، باید بدونی کدام کالاها و خدمات مشمول مالیات بر ارزش افزوده هستن، مالیات چطور محاسبه می‌شه و چه زمانی باید پرداخت بشه.
+        </p>
+        <div class="example-box">
+          یه مثال از دنیای واقعی: فرض کن مدیر مالی شرکت از تو می‌پرسه: «آیا خرید این کالا مشمول مالیات بر ارزش افزوده است؟ آیا هنگام فروش این محصول باید مالیات دریافت کنیم؟ آیا مالیات پرداختی بابت خرید از مالیات فروش قابل کسر است؟ چه زمانی باید مالیات و عوارض رو به سازمان امور مالیاتی پرداخت کنیم؟» برای پاسخ به این سؤال‌ها، اول باید با مبانی قانون مالیات بر ارزش افزوده آشنا بشیم.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: HISTORY ===== -->
+  <section class="lesson-section alt" id="section-history">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش دوم</span>
+          <h2 class="section-title">تاریخچه تصویب قانون مالیات بر ارزش افزوده در ایران</h2>
+          <p class="section-subtitle">از اجرای آزمایشی تا قانون دائمی — این مسیر ۱۳ سال طول کشید.</p>
+        </div>
+        <div class="mascot-stage" data-pose="historyScroll" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s2">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="card-title">۲. تاریخچه تصویب قانون — از آزمایشی تا دائمی</h3>
+        <p class="card-text">
+          قانون مالیات بر ارزش افزوده در ایران از سال <strong>۱۳۸۷</strong> به صورت آزمایشی اجرا شد. در ابتدا قرار بود این قانون برای یک دوره پنج ساله به صورت آزمایشی اجرا بشه تا در این مدت نواقص و مشکلاتش شناسایی و اصلاح بشه و در نهایت قانون دائمی جایگزینش بشه.
+        </p>
+        <p class="card-text" style="margin-top:10px;">
+          اما اجرای آزمایشی قانون به جای پنج سال، حدود <strong>سیزده سال</strong> ادامه پیدا کرد. در نهایت، قانون دائمی مالیات بر ارزش افزوده در تاریخ <strong>۱۴۰۰/۰۳/۱۴</strong> تصویب شد و پس از تأیید شورای نگهبان و ابلاغ به رئیس‌جمهور، لازم‌الاجرا شدنش در دستور کار قرار گرفت.
+        </p>
+        <div class="callout callout--info" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div><strong>نکته مهم:</strong> مطابق ماده ۵۷ قانون، این قانون شش ماه پس از ابلاغ به رئیس‌جمهور لازم‌الاجرا می‌شد. در ابتدا تاریخ 14 دی ۱۴۰۰ برای اجرای آن اعلام شده بود؛ اما هیئت عمومی دیوان عدالت اداری در رأی مورخ ۱۴۰۲/۰۸/۰۹ اعلام کرد که تاریخ صحیح لازم‌الاجرا شدن قانون، <strong>۱۰ دی ۱۴۰۰</strong> است. بنابراین، تاریخ اجرای قانون دائمی مالیات بر ارزش افزوده، ۱۰ دی ۱۴۰۰ محسوب می‌شه.</div>
+        </div>
+        <p class="card-text" style="margin-top:14px;">
+          از این تاریخ به بعد، قانون دائمی مالیات بر ارزش افزوده مبنای اصلی رسیدگی و اجرای مقررات این حوزه قرار گرفت.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: TYPES ===== -->
+  <section class="lesson-section" id="section-types">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش سوم</span>
+          <h2 class="section-title">انواع مالیات: مستقیم و غیرمستقیم</h2>
+          <p class="section-subtitle">قبل از اینکه بریم سراغ ارزش افزوده، باید بدونی مالیات مستقیم و غیرمستقیم چیه.</p>
+        </div>
+        <div class="mascot-stage" data-pose="typesSplit" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s3">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="card-title">۳. انواع مالیات: مستقیم و غیرمستقیم</h3>
+        <p class="card-text">به طور کلی، مالیات‌ها را می‌توان به دو گروه اصلی تقسیم کرد:</p>
+        <div class="card-grid" style="margin-top:14px;">
+          <div class="info-tile">
+            <p class="info-tile-title">۳-۱. مالیات مستقیم</p>
+            <p class="card-text">مالیاتی است که مستقیماً از درآمد یا دارایی اشخاص دریافت می‌شه. مثلاً شخصی که مغازه‌ای داره و از فعالیت اقتصادی خودش درآمد کسب می‌کنه، ممکنه بر اساس درآمد مشمول مالیات خود، مکلف به پرداخت مالیات عملکرد باشه.</p>
+          </div>
+          <div class="info-tile info-tile--navy">
+            <p class="info-tile-title">۳-۲. مالیات غیرمستقیم</p>
+            <p class="card-text">معمولاً هنگام خرید کالا یا دریافت خدمات از مصرف‌کننده دریافت می‌شه. مالیات بر ارزش افزوده یکی از انواع مالیات‌های غیرمستقیم است. فروشنده هنگام فروش، مالیات و عوارض را از خریدار دریافت می‌کند و به سازمان امور مالیاتی پرداخت می‌کند.</p>
+          </div>
+        </div>
+        <div class="callout callout--info" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div>در نهایت، بار اقتصادی مالیات بر ارزش افزوده معمولاً بر عهده <strong>مصرف‌کننده نهایی</strong> قرار می‌گیره؛ اما در طول زنجیره تولید و توزیع، هر فعال اقتصادی مالیات فروش خودش را با اعتبار مالیاتی خریدهای مشمولش تسویه می‌کنه.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: CYCLE ===== -->
+  <section class="lesson-section alt" id="section-cycle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش چهارم</span>
+          <h2 class="section-title">چرخه مالیات بر ارزش افزوده — با یه مثال عددی</h2>
+          <p class="section-subtitle">این بخش مهم‌ترین قسمت این جلسه‌ست. با یه مثال ساده از تولیدکننده تا مصرف‌کننده نهایی، کل ماجرا رو می‌فهمی.</p>
+        </div>
+        <div class="mascot-stage" data-pose="cycleCalc" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s4">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </div>
+        <h3 class="card-title">۴. چرخه مالیات بر ارزش افزوده — از تولیدکننده تا مصرف‌کننده</h3>
+        <p class="card-text">
+          برای درک بهتر مالیات بر ارزش افزوده، یه زنجیره ساده شامل تولیدکننده، عمده‌فروش، خرده‌فروش و مصرف‌کننده نهایی را در نظر می‌گیریم. فرض کن یه کالا توسط تولیدکننده تولید شده و قراره از طریق عمده‌فروش و خرده‌فروش به مصرف‌کننده نهایی برسه.
+        </p>
+        <div class="callout callout--warning" style="margin-top:12px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div>در این مثال، برای ساده‌سازی محاسبات، نرخ مالیات و عوارض را <strong>۱۰ درصد</strong> در نظر می‌گیریم. این نرخ صرفاً برای آموزش محاسبات استفاده شده و نرخ قانونی باید بر اساس سال، نوع کالا یا خدمت و مقررات مربوط به همون دوره بررسی بشه.</div>
+        </div>
+
+        <div class="chain-steps">
+          <div class="chain-step">
+            <span class="chain-step-num">۱</span>
+            <div class="chain-step-title">فروش تولیدکننده به عمده‌فروش</div>
+            <div class="chain-step-text">
+              تولیدکننده کالا را به مبلغ ۳،۰۰۰ واحد به عمده‌فروش می‌فروشد.<br>
+              مالیات و عوارض فروش: ۳۰۰ واحد (۱۰٪ × ۳،۰۰۰)<br>
+              مبلغ کل فاکتور: ۳،۳۰۰ واحد
+            </div>
+          </div>
+          <div class="chain-step">
+            <span class="chain-step-num">۲</span>
+            <div class="chain-step-title">فروش عمده‌فروش به خرده‌فروش</div>
+            <div class="chain-step-text">
+              عمده‌فروش همان کالا را به مبلغ ۳،۲۰۰ واحد به خرده‌فروش می‌فروشد.<br>
+              مالیات و عوارض فروش: ۳۲۰ واحد (۱۰٪ × ۳،۲۰۰)<br>
+              مبلغ کل فاکتور: ۳،۵۲۰ واحد
+            </div>
+          </div>
+          <div class="chain-step">
+            <span class="chain-step-num">۳</span>
+            <div class="chain-step-title">فروش خرده‌فروش به مصرف‌کننده نهایی</div>
+            <div class="chain-step-text">
+              خرده‌فروش کالا را به مبلغ ۳،۵۰۰ واحد به مصرف‌کننده نهایی می‌فروشد.<br>
+              مالیات و عوارض فروش: ۳۵۰ واحد (۱۰٪ × ۳،۵۰۰)<br>
+              مبلغ کل فاکتور: ۳،۸۵۰ واحد
+            </div>
+          </div>
+          <div class="chain-step">
+            <span class="chain-step-num">۴</span>
+            <div class="chain-step-title">محاسبه مجموع مالیات پرداخت‌شده</div>
+            <div class="chain-step-text">
+              تولیدکننده: ۳۰۰ واحد (از عمده‌فروش دریافت کرده)<br>
+              عمده‌فروش: ۲۰ واحد (۳۲۰ - ۳۰۰) به سازمان می‌پردازد<br>
+              خرده‌فروش: ۳۰ واحد (۳۵۰ - ۳۲۰) به سازمان می‌پردازد<br>
+              مجموع: ۳۵۰ واحد
+            </div>
+          </div>
+        </div>
+
+        <div class="example-box" style="margin-top:20px;">
+          <strong>محاسبه دقیق‌تر:</strong> عمده‌فروش ۳۲۰ واحد مالیات و عوارض از خرده‌فروش دریافت کرده؛ اما خودش در زمان خرید، ۳۰۰ واحد مالیات و عوارض پرداخت کرده بود. پس مبلغی که باید بابت این معامله به سازمان امور مالیاتی پرداخت کنه، برابر است با: ۳۲۰ - ۳۰۰ = ۲۰ واحد.<br><br>
+          خرده‌فروش هم هنگام خرید کالا، ۳۲۰ واحد مالیات و عوارض پرداخت کرده بود و اکنون ۳۵۰ واحد از مصرف‌کننده نهایی دریافت کرده است. پس مبلغ قابل پرداخت خرده‌فروش به سازمان امور مالیاتی برابر است با: ۳۵۰ - ۳۲۰ = ۳۰ واحد.<br><br>
+          در مجموع: ۳۰۰ + ۲۰ + ۳۰ = ۳۵۰ واحد. این مبلغ دقیقاً برابر با مالیات و عوارضیه که مصرف‌کننده نهایی در مرحله آخر پرداخت کرده است.
+        </div>
+
+        <div class="formula-box">
+          مالیات و عوارض قابل پرداخت = <span class="formula-accent">مالیات و عوارض فروش</span> - <span class="formula-accent">اعتبار مالیاتی خرید</span>
+        </div>
+
+        <div class="callout callout--info" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div><strong>نتیجه چرخه:</strong> در هر مرحله، فروشنده مالیات و عوارض فروش خودش را محاسبه می‌کنه و پس از کسر اعتبار مالیاتی خریدهای قابل قبول، مانده را به سازمان امور مالیاتی می‌پردازه. بنابراین، مالیات بر ارزش افزوده در هر مرحله از زنجیره تولید و توزیع محاسبه می‌شه؛ اما در نهایت بار اقتصادی آن بر مصرف‌کننده نهایی قرار می‌گیره.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: SCOPE ===== -->
+  <section class="lesson-section" id="section-scope">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش پنجم</span>
+          <h2 class="section-title">محدوده اجرای قانون مالیات بر ارزش افزوده</h2>
+          <p class="section-subtitle">قانون در چه مواردی اجرا می‌شه؟ ماده ۲ قانون دائمی به این سؤال پاسخ می‌ده.</p>
+        </div>
+        <div class="mascot-stage" data-pose="scopeMap" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s5" style="margin-bottom:24px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="card-title">۵. محدوده اجرای قانون — چهار موضوع اصلی</h3>
+        <p class="card-text">برای مشخص شدن محدوده اجرای قانون، باید به ماده ۲ قانون دائمی مالیات بر ارزش افزوده مراجعه کنیم. مطابق این ماده: عرضه کالاها و ارائه خدمات در ایران و واردات و صادرات آن‌ها، از لحاظ مالیات و عوارض مشمول مقررات این قانون است.</p>
+        <p class="card-text" style="margin-top:10px;">بنابراین، محدوده اجرای این قانون شامل چهار موضوع اصلی است:</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>عرضه کالا در ایران</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>ارائه خدمات در ایران</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>واردات کالا و خدمات</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>صادرات کالا و خدمات</span></li>
+        </ul>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s5a">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۵-۱. عرضه کالا و ارائه خدمات در داخل ایران</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>اگر کالایی در داخل ایران عرضه بشه یا خدمتی در ایران ارائه بشه، باید بررسی کنیم که آیا آن کالا یا خدمت طبق قانون مشمول مالیات و عوارض است یا در گروه کالاها و خدمات معاف قرار می‌گیره.</p>
+              <div class="callout callout--warning" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div><strong>نکته مهم:</strong> صرف اینکه یک کالا در ایران فروخته شده، به‌تنهایی برای نتیجه‌گیری درباره مشمول بودن آن کافی نیست؛ زیرا ماده ۹ قانون، گروهی از کالاها و خدمات را از مالیات و عوارض معاف کرده است.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s5b" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۵-۲. صادرات کالا و خدمات</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>صادرات یعنی ارسال کالا یا ارائه خدمت به خارج از کشور. در نظام مالیات بر ارزش افزوده، صادرات کالاها و خدمات واجد شرایط معمولاً با <strong>نرخ صفر</strong> انجام می‌شه؛ یعنی مالیات و عوارض فروش از خریدار خارجی دریافت نمی‌شه و در صورت رعایت شرایط قانونی، اعتبار مالیاتی مرتبط با خریدهای صادراتی نیز قابل استرداد است.</p>
+              <div class="callout callout--info" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+                <div>بهتره صادرات را با عنوان «معافیت مالیاتی» به معنای دقیق قانونی یکسان ندونیم؛ زیرا نرخ صفر و معافیت، آثار متفاوتی دارند.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s5c" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۵-۳. واردات کالا و خدمات</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>واردات به معنای ورود کالا یا خدمت از خارج از کشور به قلمرو گمرکی ایران یا مناطق مشمول قانون است.</p>
+              <p style="margin-top:10px;">برای مثال، اگر یک شرکت خارجی کالایی را وارد ایران کنه و آن کالا در داخل کشور عرضه بشه، باید مقررات مالیات و عوارض مربوط به واردات و عرضه آن بررسی بشه.</p>
+              <p style="margin-top:10px;">در بسیاری از موارد، مالیات و عوارض واردات در مرحله ورود کالا و طبق مقررات گمرکی محاسبه و دریافت می‌شه.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s5d" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۵-۴. اصل مقصد در مالیات بر ارزش افزوده</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>نظام مالیات بر ارزش افزوده ایران بر مبنای <strong>اصل مقصد</strong> عمل می‌کنه. اصل مقصد یعنی مالیات بر ارزش افزوده اصولاً در کشوری دریافت می‌شه که کالا یا خدمت در آن مصرف می‌شه.</p>
+              <p style="margin-top:10px;">برای مثال:</p>
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>اگر کالایی در ایران تولید و در ایران مصرف بشه، مقررات مالیات بر ارزش افزوده ایران درباره آن بررسی می‌شه.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>اگر کالایی از ایران صادر و در کشور دیگری مصرف بشه، مقررات صادرات و نرخ صفر در ایران مطرح می‌شه.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>اگر کالایی از خارج وارد ایران بشه و در ایران مصرف بشه، مقررات مالیات و عوارض واردات مطرح خواهد بود.</span></li>
+              </ul>
+              <div class="example-box">
+                یه مثال ساده: فرض کن یه کالا در ایران تولید می‌شه و به عراق صادر می‌شه. چون مصرف در عراقه، طبق اصل مقصد، مالیات بر ارزش افزوده ایران به اون کالا تعلق نمی‌گیره (نرخ صفر). اما اگه همون کالا از چین وارد ایران بشه و تو ایران فروخته بشه، مالیات و عوارض واردات و عرضه‌اش طبق مقررات ایران محاسبه می‌شه.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: SUPPLY ===== -->
+  <section class="lesson-section alt" id="section-supply">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش ششم</span>
+          <h2 class="section-title">مفهوم عرضه کالا در قانون مالیات بر ارزش افزوده</h2>
+          <p class="section-subtitle">یه نکته ظریف: قانون‌گذار گفته «عرضه کالا»، نه فقط «فروش کالا». این تفاوت مهمه.</p>
+        </div>
+        <div class="mascot-stage" data-pose="supplyGift" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s7">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3 class="card-title">۷. مفهوم عرضه کالا — فقط فروش نیست!</h3>
+        <p class="card-text">
+          یه نکته مهم در ماده ۲ این است که قانون‌گذار از عبارت «<strong>عرضه کالا</strong>» استفاده کرده، نه صرفاً «فروش کالا». برای فهم این موضوع باید به بند «الف» ماده ۱ قانون مالیات بر ارزش افزوده مراجعه کنیم. مطابق این بند: <strong>عرضه عبارت است از واگذاری کالا یا ارائه خدمت به غیر، از طریق هر نوع معامله یا عقد قانونی.</strong>
+        </p>
+        <p class="card-text" style="margin-top:10px;">بنابراین، عرضه کالا فقط به معنای فروش آن نیست. برای مثال، موارد زیر هم می‌توانند از مصادیق واگذاری کالا باشند:</p>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>فروش کالا به مشتری</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>واگذاری کالا در قالب هدیه</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>اهدای کالا</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>ارائه کالای اشانتیون</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>واگذاری کالا در قالب هبه یا سایر معاملات قانونی</span></li>
+        </ul>
+        <div class="callout callout--warning" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div>برای تشخیص اینکه یک واگذاری خاص واقعاً مشمول مالیات و عوارض است، باید نوع کالا، وضعیت مؤدی، معافیت‌های قانونی و مقررات مربوط به مأخذ محاسبه بررسی بشه. نمی‌توان صرفاً از تعریف عرضه نتیجه گرفت که هر هدیه یا کالای رایگانی بدون استثنا مشمول مالیات است.</div>
+        </div>
+        <div class="callout callout--info" style="margin-top:12px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div><strong>نکته درباره عبارت «عقد قانونی»:</strong> در تعریف قانونی عرضه، عبارت «عقد قانونی» آمده است. بنابراین، نباید هر نوع انتقال یا معامله‌ای را بدون بررسی وضعیت حقوقی آن، مشمول قانون دانست. برای چنین مواردی باید مقررات اختصاصی و وضعیت حقوقی موضوع بررسی بشه.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: SELF SUPPLY ===== -->
+  <section class="lesson-section" id="section-self">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش هفتم</span>
+          <h2 class="section-title">عرضه کالا به خود</h2>
+          <p class="section-subtitle">یکی از موضوعات مهم: وقتی یه مؤدی کالای مشمول را برای مصرف شخصی یا شغلی خودش برمی‌داره، چه حکمی داره؟</p>
+        </div>
+        <div class="mascot-stage" data-pose="selfSplit" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s8" style="margin-bottom:24px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3 class="card-title">۸. عرضه کالا به خود — مصرف شخصی در برابر مصرف شغلی</h3>
+        <p class="card-text">
+          یکی از موضوعات مهم در قانون مالیات بر ارزش افزوده، عرضه کالا به خود است. تبصره ۱ ماده ۲ درباره کالاها و خدمات مشمولی صحبت می‌کنه که توسط مؤدیان حقیقی خریداری، تحصیل یا تولید شده‌اند و سپس برای مصارف شخصی یا شغلی مورد استفاده قرار می‌گیرن. قانون در این زمینه میان مصرف شخصی و مصرف شغلی شخص حقیقی تفاوت قائل شده است.
+        </p>
+        <div class="card-grid" style="margin-top:16px;">
+          <div class="info-tile">
+            <p class="info-tile-title">۸-۱. عرضه کالا به خود توسط اشخاص حقیقی</p>
+            <p class="card-text">اگر شخص حقیقی کالای مشمول مالیات را برای <strong>مصرف شخصی</strong> خودش برداره، این کار عرضه کالا به خود محسوب می‌شه و مشمول مالیات و عوارض خواهد بود.</p>
+            <p class="card-text" style="margin-top:8px;">اما اگر همون کالا را برای <strong>استفاده شغلی</strong> خودش برداره، مشمول مالیات و عوارض عرضه کالا به خود نخواهد بود.</p>
+          </div>
+          <div class="info-tile info-tile--navy">
+            <p class="info-tile-title">۸-۲. عرضه کالا به خود توسط اشخاص حقوقی</p>
+            <p class="card-text">در تبصره ۱ ماده ۲، حکم عرضه کالا به خود برای مؤدیان حقیقی بیان شده است. بنابراین، نباید حکم مربوط به برداشت شخصی اشخاص حقیقی را بدون بررسی به اشخاص حقوقی تعمیم داد.</p>
+          </div>
+        </div>
+        <div class="example-box">
+          <strong>مثال فروشگاه لوازم آرایشی:</strong> فرض کن فردی فروشگاه لوازم آرایشی داره و در فعالیت اقتصادی خودش مشمول مقررات مالیات بر ارزش افزوده است. این شخص یک چسب از فروشگاه برمی‌داره تا برای بسته‌بندی محصولات و انجام امور مربوط به فروش از آن استفاده کنه. چون چسب را برای مصرف شغلی خودش برداشته، این برداشت مشمول مالیات و عوارض عرضه کالا به خود نمی‌شه. اما اگر همون شخص چسب را از فروشگاه برداره و به منزل ببره تا برای مصرف شخصی از آن استفاده کنه، این برداشت می‌تونه عرضه کالا به خود محسوب بشه و مشمول مالیات و عوارض باشه.
+        </div>
+        <div class="example-box">
+          <strong>مثال شرکت خودروسازی:</strong> یک شرکت خودروسازی را در نظر بگیر که تعدادی از خودروهای تولیدی خودش را برای استفاده در امور داخلی شرکت و جابه‌جایی کارکنان اختصاص می‌ده. این وضعیت را نمی‌توان صرفاً با قاعده برداشت شخصی اشخاص حقیقی مشمول مالیات بر ارزش افزوده دانست؛ بلکه باید مقررات مربوط به اشخاص حقوقی، نوع انتقال و نحوه ثبت آن بررسی بشه.
+        </div>
+        <div class="callout callout--info" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div><strong>خلاصه خودمونی:</strong> برای اشخاص حقیقی، برداشت کالا برای مصرف شخصی مشموله، ولی برای مصرف شغلی مشمول نیست. برای اشخاص حقوقی، باید مقررات خاص خودشون بررسی بشه.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: TAXPAYER ===== -->
+  <section class="lesson-section alt" id="section-taxpayer">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش هشتم</span>
+          <h2 class="section-title">مفهوم مؤدی در مالیات مستقیم و مالیات بر ارزش افزوده</h2>
+          <p class="section-subtitle">یه تفاوت مهم که خیلی‌ها اشتباه می‌کنن: «مؤدی» تو مالیات مستقیم با «مؤدی» تو ارزش افزوده فرق داره.</p>
+        </div>
+        <div class="mascot-stage" data-pose="taxpayerCompare" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s9">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </div>
+        <h3 class="card-title">۹. مؤدی در مالیات مستقیم و مالیات بر ارزش افزوده</h3>
+        <div class="card-grid" style="margin-top:14px;">
+          <div class="info-tile">
+            <p class="info-tile-title">۹-۱. مؤدی در مالیات‌های مستقیم</p>
+            <p class="card-text">در مالیات‌های مستقیم، مؤدی شخصیه که طبق قانون وظیفه پرداخت مالیات بر درآمد یا دارایی خودش را داره. مثلاً شخصی که از طریق مغازه، فعالیت اقتصادی یا سایر منابع مشمول مالیات درآمد کسب می‌کنه، ممکنه نسبت به درآمد خودش مکلف به پرداخت مالیات عملکرد باشه. این شخص مؤدی مالیاتی محسوب می‌شه.</p>
+            <p class="card-text" style="margin-top:8px;"><strong>ممیز مالیاتی</strong> عنوانیه که در اصطلاح رایج برای مأمور یا کارشناس رسیدگی‌کننده به پرونده مالیاتی استفاده می‌شه. در ساختار و اصطلاحات رسمی سازمان امور مالیاتی، عنوان‌ها و سمت‌های اداری مشخص‌تری وجود داره؛ بنابراین بهتره در اسناد رسمی از عنوان دقیق سمت مربوط استفاده بشه.</p>
+          </div>
+          <div class="info-tile info-tile--navy">
+            <p class="info-tile-title">۹-۲. مؤدی در مالیات بر ارزش افزوده</p>
+            <p class="card-text">در مالیات بر ارزش افزوده، صرف داشتن درآمد یا پرونده مالیاتی به این معنا نیست که تمام فعالیت‌های شخص مشمول مالیات بر ارزش افزوده هستن. برای تشخیص تکلیف مالیات بر ارزش افزوده باید موارد زیر بررسی بشه:</p>
+            <ul class="feature-list" style="margin-top:6px;">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>نوع فعالیت اقتصادی شخص</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>نوع کالا یا خدمت عرضه‌شده</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>مشمول یا معاف بودن کالا یا خدمت</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>مقررات مربوط به شمول و ثبت‌نام مؤدی</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>فراخوان‌ها و ضوابط اجرایی سازمان امور مالیاتی</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout--warning" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div>در دوره‌های مختلف، سازمان امور مالیاتی بر اساس فراخوان‌ها و مقررات اجرایی، گروه‌هایی از فعالان اقتصادی را مشمول تکلیف مالیات بر ارزش افزوده کرده است. به همین دلیل، نمی‌توان گفت هر شخصی که پرونده مالیاتی داره، بدون استثنا باید از تمام فروش‌های خودش مالیات بر ارزش افزوده دریافت کنه. همچنین نباید تصور کرد که فقط اشخاصی که در یک فراخوان خاص نام برده شده‌اند، ممکن است مشمول باشن.</div>
+        </div>
+        <div class="example-box">
+          <strong>مثال فروشگاه لوازم آرایشی:</strong> فرض کن فروشنده‌ای در گروه فعالان اقتصادی مشمول مالیات بر ارزش افزوده قرار داره. این فروشنده از موجودی فروشگاه خودش یک کالا برمی‌داره: اگر آن کالا را برای انجام امور شغلی فروشگاه استفاده کنه، موضوع عرضه کالا به خود برای مصرف شغلی مطرح است و طبق تبصره ۱ ماده ۲، مشمول مالیات و عوارض نخواهد بود. اگر همون کالا را برای مصرف شخصی به منزل ببره، موضوع عرضه کالا به خود برای مصرف شخصی مطرح می‌شه و می‌تونه مشمول مالیات و عوارض باشه. در این مثال، تفاوت اصلی در هدف و نوع مصرف کالاست.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: BARTER ===== -->
+  <section class="lesson-section" id="section-barter">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش نهم</span>
+          <h2 class="section-title">معاوضه کالا و خدمات</h2>
+          <p class="section-subtitle">وقتی دو طرف به جای پول، کالا با کالا مبادله می‌کنن، تکلیف مالیات چیه؟</p>
+        </div>
+        <div class="mascot-stage" data-pose="barterSwap" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s10">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </div>
+        <h3 class="card-title">۱۰. معاوضه کالا و خدمات — تبصره ۲ ماده ۲</h3>
+        <p class="card-text">
+          تبصره ۲ ماده ۲ قانون مالیات بر ارزش افزوده درباره معاوضه کالاها و خدمات صحبت می‌کنه. معاوضه یعنی دو طرف به جای پرداخت وجه نقد، کالا یا خدمت خودشون را با کالا یا خدمت طرف مقابل مبادله کنن.
+        </p>
+        <p class="card-text" style="margin-top:10px;">
+          مطابق قانون، معاوضه کالاها و خدمات به این صورت در نظر گرفته می‌شه که هر یک از طرفین، کالای خودش را عرضه کرده یا خدمت خودش را ارائه داده است. بنابراین، هر طرف باید تکالیف مالیاتی مربوط به عرضه خودش را رعایت کنه.
+        </p>
+        <div class="example-box">
+          <strong>مثال معاوضه میز و صندلی با مبلمان:</strong> فرض کن دو شرکت با یکدیگر توافق می‌کنن: شرکت اول تعدادی میز و صندلی به شرکت دوم تحویل بده، و شرکت دوم در مقابل، مبلمان خودش را به شرکت اول تحویل بده. در این معامله، هر شرکت در واقع کالایی را به طرف مقابل عرضه کرده است. بنابراین: شرکت اول باید عرضه میز و صندلی را بر اساس مقررات مربوط ثبت کنه و در صورت مشمول بودن، مالیات و عوارض آن را در صورتحساب درج کنه. شرکت دوم نیز باید عرضه مبلمان را جداگانه ثبت کنه و در صورت مشمول بودن، مالیات و عوارض مربوط را محاسبه کنه.
+        </div>
+        <div class="callout callout--danger" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+          <div><strong>نکته مهم:</strong> نمی‌توان صرفاً مابه‌التفاوت ارزش دو کالا را محاسبه کرد و مالیات بر ارزش افزوده را فقط بر همان مابه‌التفاوت اعمال کرد. هر طرف باید عرضه خودش را جداگانه بررسی و صورتحساب مربوط را صادر کنه.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: TAX DATE ===== -->
+  <section class="lesson-section alt" id="section-date">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش دهم</span>
+          <h2 class="section-title">تاریخ تعلق مالیات و عوارض</h2>
+          <p class="section-subtitle">یه سؤال کلیدی: مالیات از چه زمانی به ما تعلق می‌گیره؟ ماده ۳ قانون دائمی به این سؤال پاسخ می‌ده.</p>
+        </div>
+        <div class="mascot-stage" data-pose="dateCalendar" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s11" style="margin-bottom:24px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3 class="card-title">۱۱. تاریخ تعلق مالیات و عوارض — ماده ۳</h3>
+        <p class="card-text">
+          ماده ۳ قانون دائمی مالیات بر ارزش افزوده درباره تاریخ تعلق مالیات و عوارض صحبت می‌کنه. مطابق این ماده: <strong>تاریخ تعلق مالیات و عوارض، تاریخ صدور صورتحساب مطابق مقررات است.</strong>
+        </p>
+        <p class="card-text" style="margin-top:10px;">
+          برای درک اهمیت این موضوع، ابتدا باید تفاوت روش صدور فاکتور در قانون قدیم و قانون جدید را بدانیم.
+        </p>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s11a">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۱-۱. مشکل صدور فاکتور در قانون آزمایشی</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>در قانون آزمایشی مالیات بر ارزش افزوده، یکی از مشکلاتی که در عمل به وجود می‌آمد، تأخیر در صدور و تحویل فاکتور کاغذی بود.</p>
+              <p style="margin-top:10px;">دوره‌های مالیاتی معمولاً سه‌ماهه هستن؛ یعنی هر سال به چهار دوره تقسیم می‌شه:</p>
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>بهار: فروردین، اردیبهشت و خرداد</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>تابستان: تیر، مرداد و شهریور</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>پاییز: مهر، آبان و آذر</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>زمستان: دی، بهمن و اسفند</span></li>
+              </ul>
+              <div class="example-box">
+                فرض کن خریدار در آخرین روز خردادماه کالایی را از فروشنده خریداری می‌کنه؛ اما فروشنده فاکتور کاغذی را در تیرماه تحویل می‌ده. در این وضعیت، ممکن بود فروشنده معامله را در دوره بهار ثبت کنه، اما خریدار فاکتور را در دوره تابستان دریافت کنه. این اختلاف زمانی می‌تونست باعث ایجاد مغایرت میان اطلاعات خرید و فروش دو طرف بشه.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s11b" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۱-۲. روش جدید بر اساس قانون دائمی و سامانه مؤدیان</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>در قانون دائمی، تاریخ تعلق مالیات و عوارض بر مبنای تاریخ صدور صورتحساب مطابق مقررات تعیین می‌شه.</p>
+              <p style="margin-top:10px;">قانون پایانه‌های فروشگاهی و سامانه مؤدیان نیز در این فرایند نقش مهمی داره. در این سیستم، فروشنده صورتحساب الکترونیکی صادر می‌کنه و اطلاعات آن را طبق مقررات در سامانه مؤدیان ثبت و ارسال می‌کنه.</p>
+              <p style="margin-top:10px;">اگر خریدار نیز عضو سامانه مؤدیان باشه، صورتحساب صادرشده برای او در کارپوشه مالیاتی قابل مشاهده خواهد بود. بنابراین، ثبت و مشاهده صورتحساب الکترونیکی به شفافیت اطلاعات خرید و فروش کمک می‌کنه.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s11c" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۱-۳. تفاوت تاریخ صدور صورتحساب و تاریخ درج در کارپوشه</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>در فرایند سامانه مؤدیان باید دو تاریخ را از یکدیگر تفکیک کنیم:</p>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>عنوان</th><th>توضیح</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>الف) تاریخ صدور صورتحساب</strong></td>
+                      <td>این تاریخ به زمانی مربوطه که فروشنده صورتحساب را صادر می‌کنه. در قانون مالیات بر ارزش افزوده، تاریخ تعلق مالیات و عوارض اصولاً همین تاریخ است.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ب) تاریخ درج صورتحساب در کارپوشه خریدار</strong></td>
+                      <td>این تاریخ زمانی است که صورتحساب در کارپوشه خریدار درج می‌شه. خریدار عضو سامانه مؤدیان می‌تونه صورتحساب را مشاهده و بررسی کنه.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout--info" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+                <div>مطابق تبصره بند «ب» ماده ۵ قانون پایانه‌های فروشگاهی و سامانه مؤدیان، خریدار از تاریخ درج صورتحساب در کارپوشه، <strong>۳۰ روز</strong> فرصت داره پذیرش یا عدم پذیرش آن را اعلام کنه. اگر خریدار در این مهلت اظهارنظر نکنه، عدم اظهارنظر به منزله تأیید صورتحساب خواهد بود.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s11d" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۱-۴. مهلت ارسال صورتحساب توسط فروشنده</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>در متن آموزشی دوره به مهلت <strong>۱۲ روز</strong> اشاره شده است. این عدد، مهلت اجرایی اعلام‌شده برای فاصله میان تاریخ صدور و ارسال صورتحساب الکترونیکی به سامانه مؤدیان بوده است. مطابق مقررات اعلام‌شده، از تاریخ ۱۴۰۳/۰۸/۱۵ حداکثر فاصله زمانی مورد اشاره ۱۲ روز تعیین شده بود.</p>
+              <div class="callout callout--warning" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div>این مهلت ممکن است با توجه به مصوبات و تمدیدهای سازمان امور مالیاتی تغییر کنه. بنابراین، حسابدار باید در زمان انجام کار، آخرین دستورالعمل‌ها و مهلت‌های معتبر را بررسی کنه و عدد ۱۲ روز را بدون بررسی به تمام دوره‌ها تعمیم نده.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUMMARY ===== -->
+  <section class="lesson-section" id="section-summary">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">جمع‌بندی</span>
+          <h2 class="section-title">نکات طلایی جلسه سوم</h2>
+          <p class="section-subtitle">نکات کلیدی که هر حسابدار مالیاتی باید درباره مالیات بر ارزش افزوده به خاطر بسپارد.</p>
+        </div>
+        <div class="mascot-stage" data-pose="summaryProud" aria-hidden="true"></div>
+      </div>
+
+      <div class="takeaways animate-on-scroll">
+        <div class="takeaways-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          جمع‌بندی جلسه سوم — نکات کلیدی
+        </div>
+        <ul class="takeaways-list">
+          <li>قانون مالیات بر ارزش افزوده از سال ۱۳۸۷ آزمایشی بود و بعد از ۱۳ سال، قانون دائمی در ۱۴۰۰/۰۳/۱۴ تصویب شد و از ۱۰ دی ۱۴۰۰ لازم‌الاجرا شد.</li>
+          <li>مالیات بر ارزش افزوده یه مالیات غیرمستقیمه که فروشنده از خریدار می‌گیره و به سازمان می‌پردازه. بار نهایی‌اش روی مصرف‌کننده نهاییه.</li>
+          <li>فرمول کلیدی: مالیات و عوارض قابل پرداخت = مالیات و عوارض فروش - اعتبار مالیاتی خرید.</li>
+          <li>محدوده اجرای قانون: عرضه کالا در ایران، ارائه خدمات در ایران، واردات و صادرات کالا و خدمات.</li>
+          <li>اصل مقصد: مالیات در کشوری دریافت می‌شه که کالا یا خدمت در آن مصرف می‌شه.</li>
+          <li>عرضه کالا فقط فروش نیست؛ هدیه، اشانتیون، هبه و هر واگذاری از طریق عقد قانونی هم عرضه محسوب می‌شه.</li>
+          <li>عرضه کالا به خود: برای اشخاص حقیقی، مصرف شخصی مشموله ولی مصرف شغلی مشمول نیست. برای اشخاص حقوقی باید مقررات خاص بررسی بشه.</li>
+          <li>مؤدی در ارزش افزوده با مؤدی در مالیات مستقیم فرق داره؛ صرف داشتن پرونده مالیاتی کافی نیست.</li>
+          <li>در معاوضه، هر طرف باید عرضه خودش را جداگانه محاسبه و صورتحساب صادر کنه؛ نمی‌شه فقط مابه‌التفاوت را حساب کرد.</li>
+          <li>تاریخ تعلق مالیات، تاریخ صدور صورتحساب مطابق مقرراته. خریدار ۳۰ روز فرصت داره صورتحساب درج‌شده در کارپوشه را پذیرش یا رد کنه.</li>
+          <li>مهلت ارسال صورتحساب الکترونیکی به سامانه مؤدیان (طبق مقررات اعلام‌شده از ۱۴۰۳/۰۸/۱۵) ۱۲ روزه، اما ممکنه تغییر کنه.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg width="42" height="36" viewBox="0 0 320 250" role="img" aria-label="لوگوی حسابینو">
+          <defs>
+            <path id="foot-tile" d="M 0,-45 C 12.2,-45 19.5,-37.8 27.2,-30 L 44.5,-12.7 C 47,-10.2 47,-6.2 44.5,-3.7 L 3.8,37 C 1.7,39.1 -1.7,39.1 -3.8,37 L -44.5,-3.7 C -47,-6.2 -47,-10.2 -44.5,-12.7 L -27.2,-30 C -19.5,-37.8 -12.2,-45 0,-45 Z" />
+            <linearGradient id="footTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#262B35"/><stop offset="100%" stop-color="#13161C"/></linearGradient>
+            <linearGradient id="footLeft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#48B865"/><stop offset="100%" stop-color="#258442"/></linearGradient>
+            <linearGradient id="footRight" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#143659"/><stop offset="100%" stop-color="#091B30"/></linearGradient>
+          </defs>
+          <g transform="translate(160, 96)">
+            <g transform="translate(0, -47)">
+              <use href="#foot-tile" fill="url(#footTop)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+              <path d="M 0,-12.5 V 6.5 M -9.5,-3 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(-47, 0) rotate(-90)">
+              <use href="#foot-tile" fill="url(#footLeft)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+            </g>
+            <g transform="translate(-50, 0)">
+              <path d="M -7,-7 L 7,7 M 7,-7 L -7,7" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(47, 0) rotate(90)">
+              <use href="#foot-tile" fill="url(#footRight)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+            </g>
+            <g transform="translate(50, 0)">
+              <path d="M -9.5,0 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="0" cy="-8.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="0" cy="8.5" r="2.6" fill="#FFFFFF" />
+            </g>
+          </g>
+        </svg>
+        <span>حسابینو</span>
+      </div>
+      <p class="footer-note">جلسه سوم مینی‌دوره مالیاتی — مالیات بر ارزش افزوده؛ از تاریخچه و انواع مالیات تا چرخه محاسبه، محدوده اجرا، عرضه کالا و تاریخ تعلق.</p>
+      <div class="footer-divider"></div>
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);">این محتوا برای آموزش تهیه شده و جایگزین مشاوره مالیاتی تخصصی یا مطالعه قوانین جاری نیست.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const header = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('progressBar');
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      const themeToggle = document.getElementById('themeToggle');
+      const metaThemeColor = document.getElementById('metaThemeColor');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      const animateElements = document.querySelectorAll('.animate-on-scroll');
+
+      /* ===== THEME ===== */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('hesabino_theme', theme); } catch (e) {}
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', theme === 'dark' ? '#0F1426' : '#FEFDF5');
+        }
+      }
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem('hesabino_theme'); } catch (e) {}
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+      themeToggle.addEventListener('click', function() {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+      initTheme();
+
+      /* ===== PROGRESS BAR ===== */
+      function updateProgressBar() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = percent + '%';
+      }
+
+      /* ===== HEADER SCROLL ===== */
+      function handleHeaderScroll() {
+        if (window.scrollY > 10) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }
+
+      /* ===== MOBILE MENU ===== */
+      menuToggle.addEventListener('click', function() {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggle.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (mainNav.classList.contains('open')) {
+            mainNav.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      /* ===== ACCORDION ===== */
+      accordionHeaders.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const item = this.closest('.accordion-item');
+          const isOpen = item.classList.contains('open');
+          const accordion = item.closest('.accordion');
+          accordion.querySelectorAll('.accordion-item').forEach(function(other) {
+            if (other !== item && other.classList.contains('open')) {
+              other.classList.remove('open');
+              const oh = other.querySelector('.accordion-header');
+              if (oh) oh.setAttribute('aria-expanded', 'false');
+            }
+          });
+          item.classList.toggle('open', !isOpen);
+          this.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+        });
+      });
+
+      /* ===== SCROLL SPY ===== */
+      const sections = [];
+      navLinks.forEach(function(link) {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) sections.push({ link: link, target: target });
+        }
+      });
+      function updateActiveNav() {
+        let current = null;
+        const pos = window.scrollY + 120;
+        sections.forEach(function(item) {
+          const rect = item.target.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          if (top <= pos && pos < top + rect.height) current = item;
+        });
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+        if (current) current.link.classList.add('active');
+      }
+
+      /* ===== INTERSECTION OBSERVER ===== */
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) entry.target.classList.add('animated');
+        });
+      }, { root: null, rootMargin: '0px 0px -60px 0px', threshold: 0.1 });
+      animateElements.forEach(function(el) { observer.observe(el); });
+
+      /* ===== SMOOTH SCROLL ===== */
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+          }
+        });
+      });
+
+      /* ===== FRAMELESS ANIMATED MASCOTS ===== */
+      function propMarkup(pose) {
+        if (pose === 'introBottle') {
+          return '<g transform="translate(410,108)"><rect width="34" height="76" rx="10" fill="#8C9EFF"/><rect x="9" y="-14" width="16" height="18" rx="5" fill="#143659"/><rect x="6" y="34" width="22" height="14" rx="4" fill="#FFFFFF" opacity="0.85"/></g>';
+        }
+        if (pose === 'historyScroll') {
+          return '<g transform="translate(398,106)"><rect width="66" height="82" rx="12" fill="#143659"/><rect x="10" y="14" width="46" height="8" rx="4" fill="#8CD900"/><rect x="10" y="30" width="34" height="8" rx="4" fill="#FFFFFF" opacity="0.65"/><rect x="10" y="46" width="42" height="8" rx="4" fill="#FFFFFF" opacity="0.45"/></g>';
+        }
+        if (pose === 'typesSplit') {
+          return '<g transform="translate(400,112)"><rect width="60" height="42" rx="10" fill="#258442"/><text x="30" y="28" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="900">م</text><rect x="6" y="52" width="48" height="14" rx="7" fill="#143659"/></g>';
+        }
+        if (pose === 'cycleCalc') {
+          return '<g transform="translate(398,106)"><rect width="64" height="78" rx="14" fill="#0B1330"/><rect x="10" y="12" width="44" height="18" rx="4" fill="#8CD900"/><circle cx="18" cy="46" r="5" fill="#FFFFFF"/><circle cx="32" cy="46" r="5" fill="#FFFFFF"/><circle cx="46" cy="46" r="5" fill="#FFFFFF"/><circle cx="18" cy="62" r="5" fill="#FFFFFF"/><circle cx="32" cy="62" r="5" fill="#FFFFFF"/><circle cx="46" cy="62" r="5" fill="#8CD900"/></g>';
+        }
+        if (pose === 'scopeMap') {
+          return '<g transform="translate(420,132)"><circle r="28" fill="rgba(140,217,0,0.16)" stroke="#143659" stroke-width="8"/><line x1="20" y1="20" x2="40" y2="40" stroke="#143659" stroke-width="8" stroke-linecap="round"/></g>';
+        }
+        if (pose === 'supplyGift') {
+          return '<g transform="translate(408,104)"><rect width="58" height="44" rx="6" fill="#258442"/><rect x="0" y="14" width="58" height="10" fill="#A6E800"/><rect x="23" y="0" width="12" height="44" fill="#143659"/><path d="M29 0 C18 -10, 4 -4, 12 6 C20 12, 29 0, 29 0 Z" fill="#D9A93A"/><path d="M29 0 C40 -10, 54 -4, 46 6 C38 12, 29 0, 29 0 Z" fill="#D9A93A"/></g>';
+        }
+        if (pose === 'selfSplit') {
+          return '<g transform="translate(400,108)"><rect width="30" height="64" rx="8" fill="#258442"/><rect x="36" width="30" height="64" rx="8" fill="#143659"/><circle cx="15" cy="32" r="6" fill="#FFFFFF"/><circle cx="51" cy="32" r="6" fill="#FFFFFF"/></g>';
+        }
+        if (pose === 'taxpayerCompare') {
+          return '<g transform="translate(400,106)"><circle cx="20" cy="22" r="16" fill="#258442"/><rect x="6" y="42" width="28" height="30" rx="6" fill="#258442"/><circle cx="52" cy="22" r="16" fill="#143659"/><rect x="38" y="42" width="28" height="30" rx="6" fill="#143659"/></g>';
+        }
+        if (pose === 'barterSwap') {
+          return '<g transform="translate(400,106)"><rect width="30" height="30" rx="6" fill="#258442"/><rect x="40" y="40" width="30" height="30" rx="6" fill="#143659"/><path d="M34 20 L48 34 M44 36 L50 30" stroke="#D9A93A" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M70 22 L56 36 M60 40 L54 34" stroke="#D9A93A" stroke-width="5" stroke-linecap="round" fill="none"/></g>';
+        }
+        if (pose === 'dateCalendar') {
+          return '<g transform="translate(398,106)"><rect width="70" height="64" rx="12" fill="#143659"/><rect width="70" height="20" rx="12" fill="#258442"/><text x="35" y="15" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">۱۴۰۳</text><circle cx="20" cy="38" r="4" fill="#8CD900"/><circle cx="35" cy="38" r="4" fill="#8CD900"/><circle cx="50" cy="38" r="4" fill="#FFFFFF" opacity="0.6"/><circle cx="20" cy="54" r="4" fill="#FFFFFF" opacity="0.6"/><circle cx="35" cy="54" r="4" fill="#8CD900"/><circle cx="50" cy="54" r="4" fill="#8CD900"/></g>';
+        }
+        if (pose === 'summaryProud') {
+          return '<g transform="translate(428,136)"><circle r="30" fill="#258442"/><path d="M-13 1 L-4 10 L14 -10" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>';
+        }
+        return '';
+      }
+
+      const mascotNodes = Array.from(document.querySelectorAll('.mascot-stage'));
+      const mascots = mascotNodes.map(function(el, idx) {
+        const pose = el.dataset.pose || 'waveJump';
+        const uid = 'hm' + idx;
+        el.innerHTML =
+          '<svg viewBox="0 0 500 500" aria-hidden="true">' +
+            '<defs>' +
+              '<clipPath id="' + uid + '-el"><circle cx="204" cy="228" r="54"/></clipPath>' +
+              '<clipPath id="' + uid + '-er"><circle cx="314" cy="224" r="50"/></clipPath>' +
+            '</defs>' +
+            '<ellipse class="sh" cx="250" cy="456" rx="112" ry="15" fill="rgba(15,28,46,0.12)"/>' +
+            '<g class="prop" style="transform-origin:430px 140px;">' + propMarkup(pose) + '</g>' +
+            '<g class="ch" style="transform-origin:250px 440px;">' +
+              '<g class="ll" style="transform-origin:204px 390px;">' +
+                '<path d="M185 385 C180 415, 165 432, 165 442 C165 452, 232 454, 234 440 C236 425, 224 405, 222 385 Z" fill="#6BB800"/>' +
+                '<path d="M150 438 C150 422, 178 412, 204 415 C224 418, 236 428, 234 440 C232 452, 195 454, 170 450 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="lr" style="transform-origin:296px 390px;">' +
+                '<path d="M278 385 C276 405, 264 425, 266 440 C268 454, 335 452, 335 442 C335 432, 320 415, 315 385 Z" fill="#6BB800"/>' +
+                '<path d="M266 440 C264 428, 276 418, 296 415 C322 412, 350 422, 350 438 C350 452, 305 454, 266 440 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="ar" style="transform-origin:392px 286px;">' +
+                '<path d="M398 274 C432 280, 456 305, 458 330 C460 344, 446 354, 434 348 C427 344, 424 338, 420 344 C414 352, 398 348, 400 334 C402 320, 402 308, 390 298 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="al" style="transform-origin:126px 282px;">' +
+                '<path d="M126 266 C100 258, 92 238, 92 222 C92 210, 82 200, 74 205 C67 209, 68 220, 71 226 C63 218, 52 215, 47 222 C42 230, 48 242, 57 246 C48 246, 38 252, 40 262 C42 273, 56 277, 68 273 C78 288, 98 296, 128 296 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="bd" style="transform-origin:250px 395px;">' +
+                '<g class="tf" style="transform-origin:255px 115px;">' +
+                  '<path d="M227 120 C222 100, 232 86, 245 88 C254 89, 258 96, 260 105 C265 90, 276 78, 290 80 C302 82, 306 96, 298 112 C294 119, 290 124, 286 126 Z" fill="#8CD900"/>' +
+                '</g>' +
+                '<path d="M250 112 C162 112, 108 184, 108 292 C108 378, 165 408, 250 408 C335 408, 398 378, 398 292 C398 184, 342 112, 250 112 Z" fill="#8CD900"/>' +
+                '<path d="M111 280 C112 372, 168 408, 250 408 C332 408, 394 374, 398 282 C382 355, 330 388, 250 388 C166 388, 122 356, 111 280 Z" fill="#70B800"/>' +
+                '<ellipse cx="176" cy="158" rx="34" ry="13" transform="rotate(-38 176 158)" fill="#C6F556"/>' +
+                '<g class="bl" style="transform-origin:200px 168px;"><path d="M178 178 C190 160, 212 156, 224 162 C230 165, 228 174, 220 173 C210 172, 196 176, 186 186 C181 190, 174 184, 178 178 Z" fill="#0B1330"/></g>' +
+                '<g class="br" style="transform-origin:315px 160px;"><path d="M292 162 C302 150, 326 150, 338 164 C342 169, 336 176, 330 172 C320 164, 306 164, 298 170 C292 174, 288 167, 292 162 Z" fill="#0B1330"/></g>' +
+                '<g>' +
+                  '<circle cx="204" cy="228" r="56" fill="#FFFFFF"/>' +
+                  '<g clip-path="url(#' + uid + '-el)">' +
+                    '<g class="pl" style="transform-origin:216px 232px;"><circle cx="216" cy="232" r="33" fill="#0B1330"/><circle cx="228" cy="218" r="10" fill="#FFFFFF"/><circle cx="202" cy="248" r="5" fill="#FFFFFF" opacity="0.45"/></g>' +
+                    '<path class="ldl" d="M140 165 L268 165 L268 292 Q204 298 140 292 Z" fill="#8CD900" transform="translate(0, -135)"/>' +
+                  '</g>' +
+                '</g>' +
+                '<g>' +
+                  '<circle cx="314" cy="224" r="52" fill="#FFFFFF"/>' +
+                  '<g clip-path="url(#' + uid + '-er)">' +
+                    '<g class="pr" style="transform-origin:312px 228px;"><circle cx="312" cy="228" r="31" fill="#0B1330"/><circle cx="324" cy="214" r="9.5" fill="#FFFFFF"/><circle cx="299" cy="244" r="4.8" fill="#FFFFFF" opacity="0.45"/></g>' +
+                    '<path class="ldr" d="M254 165 L374 165 L374 284 Q314 290 254 284 Z" fill="#8CD900" transform="translate(0, -130)"/>' +
+                  '</g>' +
+                '</g>' +
+                '<g class="mth" style="transform-origin:265px 288px;">' +
+                  '<path d="M242 276 C258 282, 276 280, 286 271 C293 265, 298 274, 292 288 C286 302, 266 308, 250 300 C238 294, 236 274, 242 276 Z" fill="#0B1330"/>' +
+                  '<path d="M254 299 C258 288, 276 286, 282 295 C274 303, 262 304, 254 299 Z" fill="#FF3D68"/>' +
+                '</g>' +
+              '</g>' +
+            '</g>' +
+          '</svg>';
+
+        return {
+          el: el,
+          pose: pose,
+          ch: el.querySelector('.ch'),
+          sh: el.querySelector('.sh'),
+          al: el.querySelector('.al'),
+          ar: el.querySelector('.ar'),
+          ll: el.querySelector('.ll'),
+          lr: el.querySelector('.lr'),
+          tf: el.querySelector('.tf'),
+          bl: el.querySelector('.bl'),
+          br: el.querySelector('.br'),
+          pl: el.querySelector('.pl'),
+          pr: el.querySelector('.pr'),
+          ldl: el.querySelector('.ldl'),
+          ldr: el.querySelector('.ldr'),
+          mth: el.querySelector('.mth'),
+          prop: el.querySelector('.prop'),
+          bd: el.querySelector('.bd'),
+          clickUntil: 0,
+          hover: false
+        };
+      });
+
+      mascotNodes.forEach(function(el, i) {
+        const m = mascots[i];
+        if (!m) return;
+        el.addEventListener('click', function() {
+          m.clickUntil = performance.now() + 1400;
+          m.el.classList.add('clicked');
+          setTimeout(function(){ m.el.classList.remove('clicked'); }, 1400);
+        });
+        el.addEventListener('mouseenter', function(){ m.hover = true; });
+        el.addEventListener('mouseleave', function(){ m.hover = false; });
+      });
+
+      function updateMascots(now) {
+        mascots.forEach(function(m) {
+          const t = now / 1000;
+          const p = m.pose;
+          let jumpY = 0, chRot = 0, alRot = 0, arRot = 0;
+          let bScaleX = 1, bScaleY = 1, bRot = 0;
+          let pupilX = 0, pupilY = 0;
+          let lidL = 0, lidR = 0;
+          let mouthSY = 1, mouthSX = 1;
+          let propRot = 0, propY = 0;
+
+          const hoverBoost = m.hover ? 1.6 : 1;
+
+          if (p === 'waveJump') {
+            const jump = Math.abs(Math.sin(t * 3.2)) * hoverBoost;
+            jumpY = -jump * 28;
+            alRot = (-25 + Math.sin(t * 12) * 26) * hoverBoost;
+            arRot = -20 + Math.cos(t * 6) * 14;
+            bScaleY = 0.95 + jump * 0.1;
+            bScaleX = 1.05 - jump * 0.08;
+            pupilY = -3;
+            mouthSX = 1.15; mouthSY = 1.15;
+          } else if (p === 'introBottle') {
+            jumpY = -Math.abs(Math.sin(t * 2.6)) * 10;
+            arRot = -45 + Math.sin(t * 4) * 12;
+            alRot = 16 + Math.sin(t * 3) * 8;
+            propY = Math.sin(t * 2.6) * 6;
+            pupilX = 6; pupilY = -2;
+            mouthSX = 1.05; mouthSY = 1.05;
+          } else if (p === 'historyScroll') {
+            chRot = Math.sin(t * 1.8) * 3;
+            arRot = -34 + Math.sin(t * 2.4) * 10;
+            alRot = 14;
+            pupilX = 6; pupilY = 2;
+            propY = Math.sin(t * 2.2) * 6;
+            mouthSX = 1.02; mouthSY = 1.02;
+          } else if (p === 'typesSplit') {
+            jumpY = -Math.abs(Math.sin(t * 2.4)) * 8;
+            arRot = -36 + Math.sin(t * 2.8) * 10;
+            alRot = -22 + Math.cos(t * 2.8) * 8;
+            pupilY = -2;
+            propY = Math.sin(t * 2.4) * 6;
+            mouthSX = 1.05; mouthSY = 1.05;
+          } else if (p === 'cycleCalc') {
+            jumpY = -Math.abs(Math.sin(t * 3.6)) * 18;
+            bScaleY = 0.94 + Math.abs(Math.sin(t * 3.6)) * 0.12;
+            bScaleX = 1.06 - Math.abs(Math.sin(t * 3.6)) * 0.09;
+            arRot = -55 + Math.sin(t * 5) * 12;
+            alRot = 22 + Math.sin(t * 5) * 8;
+            propRot = Math.sin(t * 6) * 8;
+            pupilY = -3;
+            mouthSX = 1.2; mouthSY = 1.1;
+          } else if (p === 'scopeMap') {
+            chRot = Math.sin(t * 2.2) * 5;
+            alRot = -28 + Math.sin(t * 2.2) * 14;
+            arRot = -28 - Math.sin(t * 2.2) * 14;
+            pupilX = Math.sin(t * 2.2) * 8;
+            pupilY = -3;
+            propRot = Math.sin(t * 2.2) * 6;
+            mouthSX = 0.9; mouthSY = 0.9;
+          } else if (p === 'supplyGift') {
+            const g = Math.sin(t * 3.2);
+            jumpY = -Math.abs(g) * 16;
+            arRot = -58 + g * 10;
+            alRot = -58 - g * 10;
+            pupilY = -3;
+            mouthSX = 1.2; mouthSY = 1.15;
+            propRot = g * 8;
+            propY = -Math.abs(g) * 8;
+          } else if (p === 'selfSplit') {
+            chRot = Math.sin(t * 2.4) * 4;
+            arRot = -30 + Math.sin(t * 3) * 10;
+            alRot = -14 + Math.cos(t * 3) * 8;
+            pupilX = Math.sin(t * 2.4) * 6;
+            propY = Math.sin(t * 2.4) * 5;
+            mouthSX = 1.05; mouthSY = 1.05;
+          } else if (p === 'taxpayerCompare') {
+            jumpY = -Math.abs(Math.sin(t * 2.4)) * 8;
+            arRot = -36 + Math.sin(t * 2.8) * 10;
+            alRot = -20 + Math.cos(t * 2.8) * 8;
+            pupilY = -2;
+            propY = Math.sin(t * 2.6) * 5;
+            mouthSX = 1.05; mouthSY = 1.05;
+          } else if (p === 'barterSwap') {
+            const g = Math.sin(t * 3.6);
+            chRot = g * 6;
+            arRot = -40 + g * 14;
+            alRot = -40 - g * 14;
+            propRot = g * 10;
+            pupilX = g * 6;
+            mouthSX = 1.1; mouthSY = 1.1;
+          } else if (p === 'dateCalendar') {
+            jumpY = -Math.abs(Math.sin(t * 2.6)) * 10;
+            arRot = -42 + Math.sin(t * 3.4) * 10;
+            alRot = 14;
+            pupilX = 6; pupilY = -2;
+            propY = Math.sin(t * 2.6) * 6;
+            mouthSX = 1.05; mouthSY = 1.05;
+          } else if (p === 'summaryProud') {
+            jumpY = -Math.abs(Math.sin(t * 2.2)) * 10;
+            arRot = -20 + Math.sin(t * 3) * 8;
+            alRot = -20 + Math.cos(t * 3) * 8;
+            pupilY = -3;
+            mouthSX = 1.2; mouthSY = 1.15;
+            propY = Math.sin(t * 2.6) * 5;
+          }
+
+          const clicking = now < m.clickUntil;
+          if (clicking) {
+            const remain = (m.clickUntil - now) / 1400;
+            jumpY -= Math.abs(Math.sin(remain * Math.PI * 3)) * 20;
+            alRot -= 20 * Math.sin(remain * Math.PI * 3);
+            arRot -= 20 * Math.sin(remain * Math.PI * 3);
+            mouthSX = 1.25; mouthSY = 1.25;
+          }
+
+          if (!m.lastBlink) m.lastBlink = now + 1500 + Math.random() * 2000;
+          if (now > m.lastBlink) {
+            lidL = 1; lidR = 1;
+            if (now > m.lastBlink + 130) {
+              m.lastBlink = now + 2500 + Math.random() * 3000;
+            }
+          }
+
+          m.ch.setAttribute('transform', 'translate(0, ' + jumpY.toFixed(2) + ') rotate(' + chRot.toFixed(2) + ' 250 440)');
+          m.sh.setAttribute('transform', 'translate(0, 0) scale(' + (1 - jumpY * 0.006).toFixed(3) + ',' + (1 - jumpY * 0.006).toFixed(3) + ')');
+          m.sh.setAttribute('opacity', (0.7 - jumpY * 0.01).toFixed(2));
+          m.al.style.transform = 'rotate(' + alRot.toFixed(2) + 'deg)';
+          m.ar.style.transform = 'rotate(' + arRot.toFixed(2) + 'deg)';
+          m.tf.style.transform = 'rotate(' + (Math.sin(t * 5) * 6).toFixed(2) + 'deg)';
+          if (m.bd) m.bd.style.transform = 'scale(' + bScaleX.toFixed(3) + ',' + bScaleY.toFixed(3) + ') rotate(' + bRot.toFixed(2) + 'deg)';
+          m.pl.style.transform = 'translate(' + pupilX.toFixed(2) + 'px,' + pupilY.toFixed(2) + 'px)';
+          m.pr.style.transform = 'translate(' + pupilX.toFixed(2) + 'px,' + pupilY.toFixed(2) + 'px)';
+          m.ldl.setAttribute('transform', 'translate(0, ' + (-135 + lidL * 135).toFixed(2) + ')');
+          m.ldr.setAttribute('transform', 'translate(0, ' + (-130 + lidR * 130).toFixed(2) + ')');
+          m.mth.style.transform = 'scale(' + mouthSX.toFixed(3) + ',' + mouthSY.toFixed(3) + ')';
+          m.prop.style.transform = 'translateY(' + propY.toFixed(2) + 'px) rotate(' + propRot.toFixed(2) + 'deg)';
+        });
+      }
+
+      function mascotLoop(now) {
+        updateMascots(now);
+        requestAnimationFrame(mascotLoop);
+      }
+      requestAnimationFrame(mascotLoop);
+
+      /* ===== SCROLL HANDLER ===== */
+      let ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(function() {
+            updateProgressBar();
+            handleHeaderScroll();
+            updateActiveNav();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ===== INITIAL ===== */
+      updateProgressBar();
+      handleHeaderScroll();
+      updateActiveNav();
+
+      /* ===== RESIZE ===== */
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          if (window.innerWidth > 900 && mainNav.classList.contains('open')) {
+            mainNav.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+          updateProgressBar();
+          updateActiveNav();
+        }, 200);
+      });
+
+      /* ===== ESC KEY ===== */
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+          mainNav.classList.remove('open');
+          menuToggle.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

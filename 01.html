@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مینی‌دوره مالیاتی | حسابینو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ========== THEME TOKENS ========== */
+    :root {
+      --green: #258442;
+      --green-light: #48B865;
+      --green-soft: rgba(37, 132, 66, 0.10);
+      --navy: #143659;
+      --gold: #B8860B;
+      --bg: #F4F7F9;
+      --bg-alt: #FFFFFF;
+      --card: #FFFFFF;
+      --card-2: #FAFCFB;
+      --text: #1E2A3A;
+      --text-2: #3A4A5C;
+      --text-light: #5A6B7E;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --hero-bg: linear-gradient(135deg, #FFFFFF 0%, #EEF5F1 100%);
+      --shadow-sm: 0 1px 3px rgba(19, 22, 28, 0.06);
+      --shadow-md: 0 4px 16px rgba(19, 22, 28, 0.08);
+      --shadow-lg: 0 12px 32px rgba(19, 22, 28, 0.10);
+      --callout-warning-bg: #FFF9EB;
+      --callout-warning-border: #F0DCA8;
+      --callout-warning-text: #7A5B00;
+      --callout-info-bg: #EEF6F2;
+      --callout-info-border: #B8DFC8;
+      --callout-info-text: #1E6B3A;
+      --callout-danger-bg: #FEF2F2;
+      --callout-danger-border: #F5C6C6;
+      --callout-danger-text: #B91C1C;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-main: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    /* ========== DARK THEME (یکدست و کامل) ========== */
+    html[data-theme="dark"] {
+      --green: #4CC276;
+      --green-light: #6FD895;
+      --green-soft: rgba(76, 194, 118, 0.14);
+      --navy: #6FA8DC;
+      --gold: #D9A93A;
+      --bg: #0B0E13;
+      --bg-alt: #0F131A;
+      --card: #141A22;
+      --card-2: #10151D;
+      --text: #E8EDF4;
+      --text-2: #C3CDDA;
+      --text-light: #8E9BAE;
+      --border: #232C38;
+      --border-strong: #344050;
+      --header-bg: rgba(15, 19, 26, 0.94);
+      --hero-bg: linear-gradient(135deg, #0F131A 0%, #0B0E13 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.40);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.50);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.60);
+      --callout-warning-bg: #2A2312;
+      --callout-warning-border: #4A3E1A;
+      --callout-warning-text: #E8C96A;
+      --callout-info-bg: #0F2418;
+      --callout-info-border: #1E4A32;
+      --callout-info-text: #7CD69A;
+      --callout-danger-bg: #2A1414;
+      --callout-danger-border: #4A1E1E;
+      --callout-danger-text: #F08A8A;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ========== PROGRESS BAR ========== */
+    .progress-bar {
+      position: fixed; top: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--navy));
+      z-index: 999; transition: width 0.15s ease-out;
+    }
+
+    /* ========== HEADER ========== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .site-header.scrolled { box-shadow: var(--shadow-md); }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 10px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text); flex-shrink: 0;
+    }
+    .brand-logo { width: 54px; height: 44px; display: block; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.3; }
+    .brand-name { font-weight: 800; font-size: 1.1rem; color: var(--text); letter-spacing: -0.3px; }
+    .brand-sub { font-size: 0.66rem; color: var(--text-light); font-weight: 400; }
+
+    .main-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+    .nav-link {
+      font-family: var(--font-main); font-size: 0.8rem; font-weight: 500;
+      color: var(--text-light); text-decoration: none;
+      padding: 6px 11px; border-radius: 50px;
+      transition: var(--transition); white-space: nowrap;
+      background: transparent; border: none; cursor: pointer;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--green); background: var(--green-soft);
+    }
+    .nav-link.active { font-weight: 700; }
+
+    .menu-toggle {
+      display: none; flex-direction: column; justify-content: center;
+      align-items: center; width: 42px; height: 42px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--card); cursor: pointer; gap: 5px;
+      transition: var(--transition);
+    }
+    .menu-toggle span {
+      display: block; width: 20px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: var(--transition);
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ========== FLOATING BUTTONS ========== */
+    .floating-actions {
+      position: fixed; bottom: 24px; left: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+      z-index: 95;
+    }
+    .fab {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg); transition: var(--transition);
+      text-decoration: none;
+    }
+    .fab:hover {
+      transform: translateY(-3px);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .fab svg { width: 21px; height: 21px; }
+    .fab--home { background: var(--green); color: #fff; border-color: var(--green); }
+    .fab--home:hover { background: var(--green-light); border-color: var(--green-light); color: #fff; }
+    .fab .icon-sun { display: none; }
+    html[data-theme="dark"] .fab .icon-sun { display: block; }
+    html[data-theme="dark"] .fab .icon-moon { display: none; }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative; padding: 64px 0 56px;
+      background: var(--hero-bg);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -80px; left: -120px;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(72, 184, 101, 0.14) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -100px; right: -100px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(20, 54, 89, 0.10) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+    }
+    .hero-logo-box { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .hero-content { flex: 1; min-width: 280px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-soft); color: var(--green);
+      font-size: 0.75rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 50px; margin-bottom: 18px;
+      border: 1px solid rgba(37, 132, 66, 0.18);
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px;
+      background: var(--green); border-radius: 50%;
+    }
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; line-height: 1.35;
+      color: var(--text); letter-spacing: -0.5px; margin-bottom: 12px;
+    }
+    .hero-title .accent { color: var(--green); }
+    .hero-desc {
+      font-size: 0.95rem; color: var(--text-light);
+      max-width: 560px; margin-bottom: 24px; line-height: 1.95;
+    }
+    .hero-meta {
+      display: flex; align-items: center; gap: 20px;
+      flex-wrap: wrap; font-size: 0.82rem; color: var(--text-light);
+    }
+    .hero-meta-item { display: flex; align-items: center; gap: 6px; }
+    .hero-meta-item svg { width: 16px; height: 16px; color: var(--green); }
+
+    /* ========== FRAMELESS FLEXIBLE MASCOT ========== */
+    .mascot-stage {
+      flex-shrink: 0;
+      width: 150px;
+      height: 150px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: visible;
+      position: relative;
+      z-index: 5;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mascot-stage--hero {
+      width: 210px;
+      height: 210px;
+    }
+    .mascot-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+      filter: drop-shadow(0 12px 18px rgba(15, 28, 46, 0.12));
+    }
+    html[data-theme="dark"] .mascot-stage svg {
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section-head-text {
+      flex: 1;
+      min-width: 260px;
+    }
+    .section-head .section-subtitle {
+      margin-bottom: 0;
+    }
+
+    /* ========== TOC ========== */
+    .toc-section { padding: 32px 0 12px; }
+    .toc-card {
+      background: var(--card); border-radius: var(--radius-lg);
+      border: 1px solid var(--border); padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px; font-weight: 700;
+      font-size: 1.05rem; color: var(--text);
+    }
+    .toc-header svg { width: 22px; height: 22px; color: var(--green); }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .toc-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      text-decoration: none; color: var(--text);
+      font-size: 0.84rem; font-weight: 500;
+      transition: var(--transition); border: 1px solid transparent;
+    }
+    .toc-item:hover {
+      background: var(--green-soft);
+      border-color: rgba(37, 132, 66, 0.18);
+      color: var(--green);
+    }
+    .toc-num {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; background: var(--green-soft);
+      color: var(--green); font-size: 0.7rem; font-weight: 700;
+      border-radius: 8px; margin-top: 1px;
+    }
+
+    /* ========== LESSON SECTIONS ========== */
+    .lesson-section { padding: 52px 0; background: var(--bg); }
+    .lesson-section.alt { background: var(--bg-alt); }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; color: var(--green);
+      background: var(--green-soft); padding: 5px 14px;
+      border-radius: 50px; margin-bottom: 14px; letter-spacing: 0.3px;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800; color: var(--text); margin-bottom: 10px;
+      letter-spacing: -0.4px; line-height: 1.4;
+    }
+    .section-subtitle {
+      font-size: 0.95rem; color: var(--text-light);
+      margin-bottom: 32px; max-width: 720px;
+    }
+
+    /* ========== CARDS ========== */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius-md);
+      border: 1px solid var(--border); padding: 24px 22px;
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md); transform: translateY(-3px);
+      border-color: rgba(37, 132, 66, 0.30);
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-soft); display: flex;
+      align-items: center; justify-content: center;
+      margin-bottom: 14px; color: var(--green);
+    }
+    .card-icon svg { width: 22px; height: 22px; }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      margin-bottom: 8px; line-height: 1.5;
+    }
+    .card-text { font-size: 0.86rem; color: var(--text-light); line-height: 1.9; }
+    .card-text strong { color: var(--text); font-weight: 600; }
+
+    /* ========== EXAMPLE BOX ========== */
+    .example-box {
+      background: var(--card-2); border: 1px solid rgba(37, 132, 66, 0.18);
+      border-right: 4px solid var(--green); border-radius: var(--radius-sm);
+      padding: 16px 20px; margin-top: 16px;
+      font-size: 0.85rem; color: var(--text); line-height: 1.9;
+      position: relative;
+    }
+    .example-box::before {
+      content: 'مثال'; position: absolute; top: -10px; right: 16px;
+      background: var(--green); color: #fff;
+      font-size: 0.65rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 50px;
+    }
+
+    /* ========== ACCORDION ========== */
+    .accordion {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; margin-top: 20px; background: var(--card);
+    }
+    .accordion-item { border-bottom: 1px solid var(--border); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; width: 100%; padding: 16px 20px;
+      background: transparent; border: none;
+      font-family: var(--font-main); font-size: 0.9rem;
+      font-weight: 600; color: var(--text); cursor: pointer;
+      transition: var(--transition); text-align: right;
+    }
+    .accordion-header:hover { background: var(--green-soft); }
+    .accordion-header .chevron {
+      width: 18px; height: 18px; color: var(--text-light);
+      transition: transform var(--transition); flex-shrink: 0;
+    }
+    .accordion-item.open .accordion-header .chevron { transform: rotate(180deg); }
+    .accordion-item.open .accordion-header {
+      color: var(--green); background: var(--green-soft);
+    }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .accordion-item.open .accordion-body { max-height: 2000px; }
+    .accordion-inner {
+      padding: 0 20px 20px; font-size: 0.85rem;
+      color: var(--text-light); line-height: 1.95;
+    }
+    .accordion-inner strong { color: var(--text); }
+
+    /* ========== TABLE ========== */
+    .table-wrapper {
+      overflow-x: auto; border-radius: var(--radius-md);
+      border: 1px solid var(--border); margin-top: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.85rem; background: var(--card); min-width: 500px;
+    }
+    thead { background: var(--green); color: #fff; }
+    thead th {
+      padding: 14px 18px; font-weight: 600; text-align: right;
+      font-size: 0.8rem; white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 18px; border-bottom: 1px solid var(--border);
+      color: var(--text-light); line-height: 1.8;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--green-soft); }
+    tbody td strong { color: var(--text); font-weight: 600; }
+
+    /* ========== CALLOUT ========== */
+    .callout {
+      display: flex; gap: 14px; padding: 18px 20px;
+      border-radius: var(--radius-md); margin: 20px 0;
+      font-size: 0.86rem; line-height: 1.9;
+    }
+    .callout--warning {
+      background: var(--callout-warning-bg);
+      border: 1px solid var(--callout-warning-border);
+      color: var(--callout-warning-text);
+    }
+    .callout--info {
+      background: var(--callout-info-bg);
+      border: 1px solid var(--callout-info-border);
+      color: var(--callout-info-text);
+    }
+    .callout--danger {
+      background: var(--callout-danger-bg);
+      border: 1px solid var(--callout-danger-border);
+      color: var(--callout-danger-text);
+    }
+    .callout-icon { flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px; }
+    .callout-icon svg { width: 22px; height: 22px; }
+    .callout strong { color: inherit; }
+
+    /* ========== TAKEAWAYS ========== */
+    .takeaways {
+      background: linear-gradient(135deg, #13161C 0%, #1A2332 100%);
+      border-radius: var(--radius-lg); padding: 36px 32px;
+      color: #fff; margin-top: 40px;
+    }
+    .takeaways-title {
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px; color: #fff;
+    }
+    .takeaways-title svg { width: 24px; height: 24px; color: #6FD895; }
+    .takeaways-list {
+      list-style: none; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .takeaways-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.83rem; color: rgba(255, 255, 255, 0.82);
+      line-height: 1.8; padding: 8px 0;
+    }
+    .takeaways-list li::before {
+      content: '✓'; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px;
+      background: rgba(111, 216, 149, 0.20);
+      color: #6FD895; font-size: 0.65rem; font-weight: 700;
+      border-radius: 6px; margin-top: 2px;
+    }
+
+    /* ========== STUDY MAP ========== */
+    .study-map { display: grid; gap: 16px; }
+    .study-step {
+      display: grid; grid-template-columns: 48px 1fr;
+      gap: 16px; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .study-step:hover { border-color: rgba(37, 132, 66, 0.30); }
+    .study-step-num {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--green-soft); color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem;
+    }
+    .study-step h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .study-step p { font-size: 0.82rem; color: var(--text-light); line-height: 1.85; }
+    .study-step .tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 50px; margin-right: 6px;
+      background: var(--green-soft); color: var(--green);
+    }
+
+    /* ========== QUIZ ========== */
+    .quiz-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 20px 22px;
+      margin-bottom: 14px; box-shadow: var(--shadow-sm);
+    }
+    .quiz-q { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+    .quiz-options { display: grid; gap: 8px; }
+    .quiz-opt {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: transparent;
+      cursor: pointer; font-family: var(--font-main);
+      font-size: 0.84rem; color: var(--text); text-align: right;
+      transition: var(--transition);
+    }
+    .quiz-opt:hover { border-color: var(--green); background: var(--green-soft); }
+    .quiz-opt.correct {
+      border-color: var(--green); background: var(--green-soft);
+      color: var(--green); font-weight: 700;
+    }
+    .quiz-opt.wrong {
+      border-color: #B91C1C; background: #FEF2F2; color: #B91C1C;
+    }
+    html[data-theme="dark"] .quiz-opt.wrong {
+      background: #2A1414; border-color: #4A1E1E; color: #F08A8A;
+    }
+    .quiz-feedback {
+      margin-top: 10px; font-size: 0.8rem;
+      color: var(--text-light); display: none;
+    }
+    .quiz-feedback.show { display: block; }
+
+    /* ========== FOOTER ========== */
+    .site-footer {
+      background: #0B0E13; color: rgba(255, 255, 255, 0.6);
+      padding: 40px 0 30px; text-align: center;
+      font-size: 0.8rem; line-height: 1.9;
+      border-top: 1px solid #1A212B;
+    }
+    .footer-brand {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .footer-brand svg { width: 42px; height: 36px; }
+    .footer-brand span { font-weight: 700; font-size: 1rem; color: #fff; }
+    .footer-note { max-width: 620px; margin: 0 auto 16px; color: rgba(255, 255, 255, 0.45); }
+    .footer-divider { width: 60px; height: 2px; background: var(--green); margin: 20px auto; border-radius: 2px; opacity: 0.6; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .main-nav {
+        display: none; position: absolute; top: 100%; right: 0; left: 0;
+        background: var(--card); flex-direction: column;
+        align-items: stretch; padding: 12px 16px 18px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md); gap: 2px;
+      }
+      .main-nav.open { display: flex; }
+      .nav-link { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.88rem; }
+      .menu-toggle { display: flex; }
+      .header-inner { position: relative; }
+      .hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-meta { justify-content: center; }
+      .hero-badge { margin-left: auto; margin-right: auto; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 14.5px; }
+      .container { padding: 0 16px; }
+      .hero { padding: 40px 0 36px; }
+      .toc-card { padding: 20px 18px; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+      .takeaways { padding: 26px 20px; }
+      .takeaways-list { grid-template-columns: 1fr; }
+      .section-title { font-size: 1.35rem; }
+      .accordion-header { font-size: 0.82rem; padding: 14px 16px; }
+      .accordion-inner { padding: 0 16px 16px; font-size: 0.8rem; }
+      table { font-size: 0.78rem; }
+      thead th, tbody td { padding: 10px 12px; }
+      .floating-actions { bottom: 16px; left: 16px; }
+      .fab { width: 44px; height: 44px; }
+      .section-head { flex-direction: column-reverse; align-items: center; text-align: center; }
+      .mascot-stage { width: 128px; height: 128px; }
+      .mascot-stage--hero { width: 170px; height: 170px; }
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-on-scroll {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-on-scroll.animated { opacity: 1; transform: translateY(0); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--green); outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar" role="progressbar" aria-hidden="true"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="حسابینو - صفحه اصلی">
+        <svg class="brand-logo" viewBox="0 0 320 250" role="img" aria-label="لوگوی حسابینو">
+          <defs>
+            <path id="hesabino-tile-hq" d="M 0,-45 C 12.2,-45 19.5,-37.8 27.2,-30 L 44.5,-12.7 C 47,-10.2 47,-6.2 44.5,-3.7 L 3.8,37 C 1.7,39.1 -1.7,39.1 -3.8,37 L -44.5,-3.7 C -47,-6.2 -47,-10.2 -44.5,-12.7 L -27.2,-30 C -19.5,-37.8 -12.2,-45 0,-45 Z" />
+            <linearGradient id="hqTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#262B35" /><stop offset="100%" stop-color="#13161C" />
+            </linearGradient>
+            <linearGradient id="hqLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#48B865" /><stop offset="100%" stop-color="#258442" />
+            </linearGradient>
+            <linearGradient id="hqRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#143659" /><stop offset="100%" stop-color="#091B30" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(160, 96)">
+            <g transform="translate(0, -47)">
+              <use href="#hesabino-tile-hq" fill="url(#hqTopGrad)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+              <path d="M 0,-12.5 V 6.5 M -9.5,-3 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(-47, 0) rotate(-90)">
+              <use href="#hesabino-tile-hq" fill="url(#hqLeftGrad)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+            </g>
+            <g transform="translate(-50, 0)">
+              <path d="M -7,-7 L 7,7 M 7,-7 L -7,7" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(47, 0) rotate(90)">
+              <use href="#hesabino-tile-hq" fill="url(#hqRightGrad)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+            </g>
+            <g transform="translate(50, 0)">
+              <path d="M -9.5,0 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="0" cy="-8.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="0" cy="8.5" r="2.6" fill="#FFFFFF" />
+            </g>
+          </g>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">حسابینو</span>
+          <span class="brand-sub">آموزش مالیات و حسابداری</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
+        <a href="#section-basics" class="nav-link">مفاهیم پایه</a>
+        <a href="#section-groups" class="nav-link">گروه‌بندی مشاغل</a>
+        <a href="#section-exemption" class="nav-link">معافیت‌ها</a>
+        <a href="#section-intacode" class="nav-link">اینتاکد</a>
+        <a href="#section-returns" class="nav-link">اظهارنامه‌ها</a>
+        <a href="#section-summary" class="nav-link">جمع‌بندی</a>
+        <a href="#section-study-map" class="nav-link">نقشه مطالعه</a>
+        <a href="#section-quiz" class="nav-link">آزمون</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="باز و بسته کردن منو" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== FLOATING ACTIONS (خانه + تم) ===== -->
+  <div class="floating-actions">
+    <a href="index.html" class="fab fab--home" aria-label="بازگشت به منوی اصلی" title="بازگشت به منوی اصلی">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </a>
+    <button class="fab" id="themeToggle" aria-label="تغییر تم شب و روز" title="تغییر تم">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-logo-box">
+        <svg width="130" height="102" viewBox="0 0 320 250" role="img" aria-label="لوگوی حسابینو">
+          <defs>
+            <path id="hero-tile" d="M 0,-45 C 12.2,-45 19.5,-37.8 27.2,-30 L 44.5,-12.7 C 47,-10.2 47,-6.2 44.5,-3.7 L 3.8,37 C 1.7,39.1 -1.7,39.1 -3.8,37 L -44.5,-3.7 C -47,-6.2 -47,-10.2 -44.5,-12.7 L -27.2,-30 C -19.5,-37.8 -12.2,-45 0,-45 Z" />
+            <linearGradient id="heroTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#262B35" /><stop offset="100%" stop-color="#13161C" />
+            </linearGradient>
+            <linearGradient id="heroLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#48B865" /><stop offset="100%" stop-color="#258442" />
+            </linearGradient>
+            <linearGradient id="heroRight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#143659" /><stop offset="100%" stop-color="#091B30" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(160, 96)">
+            <g transform="translate(0, -47)">
+              <use href="#hero-tile" fill="url(#heroTop)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+              <path d="M 0,-12.5 V 6.5 M -9.5,-3 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(-47, 0) rotate(-90)">
+              <use href="#hero-tile" fill="url(#heroLeft)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+            </g>
+            <g transform="translate(-50, 0)">
+              <path d="M -7,-7 L 7,7 M 7,-7 L -7,7" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(47, 0) rotate(90)">
+              <use href="#hero-tile" fill="url(#heroRight)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+            </g>
+            <g transform="translate(50, 0)">
+              <path d="M -9.5,0 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="0" cy="-8.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="0" cy="8.5" r="2.6" fill="#FFFFFF" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-badge">مینی‌دوره آموزشی</span>
+        <h1 class="hero-title">
+          مالیات به زبان <span class="accent">ساده</span><br>
+          برای حسابداران
+        </h1>
+        <p class="hero-desc">
+          جلسه اول: آشنایی با مفاهیم پایه مالیات، مالیات بر درآمد مشاغل، معافیت‌ها، نرخ‌های پلکانی، اینتاکد، اظهارنامه‌ها و تراکنش‌های بانکی.
+        </p>
+        <div class="hero-meta">
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ۵ بخش اصلی
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            ۲۴ سرفصل
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            سطح مقدماتی
+          </span>
+        </div>
+      </div>
+
+      <div class="mascot-stage mascot-stage--hero" data-pose="waveJump" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ===== TOC ===== -->
+  <section class="toc-section container">
+    <div class="toc-card animate-on-scroll">
+      <div class="toc-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        فهرست مطالب جلسه اول
+      </div>
+      <div class="toc-grid">
+        <a href="#s1" class="toc-item"><span class="toc-num">۱</span>مالیات چیست؟</a>
+        <a href="#s2" class="toc-item"><span class="toc-num">۲</span>انواع مالیات</a>
+        <a href="#s3" class="toc-item"><span class="toc-num">۳</span>اشخاص مشمول (ماده ۱)</a>
+        <a href="#s4" class="toc-item"><span class="toc-num">۴</span>مالیات بر درآمد مشاغل (ماده ۹۳)</a>
+        <a href="#s5" class="toc-item"><span class="toc-num">۵</span>اظهارنامه مالیاتی</a>
+        <a href="#s6" class="toc-item"><span class="toc-num">۶</span>جرائم مالیاتی</a>
+        <a href="#s7" class="toc-item"><span class="toc-num">۷</span>سال مالیاتی</a>
+        <a href="#s8" class="toc-item"><span class="toc-num">۸</span>گروه‌بندی مشاغل (ماده ۹۵)</a>
+        <a href="#s9" class="toc-item"><span class="toc-num">۹</span>مبنای گروه‌بندی</a>
+        <a href="#s10" class="toc-item"><span class="toc-num">۱۰</span>معافیت ماده ۱۰۱</a>
+        <a href="#s11" class="toc-item"><span class="toc-num">۱۱</span>مبالغ معافیت</a>
+        <a href="#s12" class="toc-item"><span class="toc-num">۱۲</span>نکات معافیت</a>
+        <a href="#s13" class="toc-item"><span class="toc-num">۱۳</span>نرخ ماده ۱۳۱ و پلکانی</a>
+        <a href="#s14" class="toc-item"><span class="toc-num">۱۴</span>تبصره ماده ۱۳۱</a>
+        <a href="#s15" class="toc-item"><span class="toc-num">۱۵</span>مشارکت مدنی</a>
+        <a href="#s16" class="toc-item"><span class="toc-num">۱۶</span>اینتاکد</a>
+        <a href="#s17" class="toc-item"><span class="toc-num">۱۷</span>اطلاعات اینتاکد</a>
+        <a href="#s18" class="toc-item"><span class="toc-num">۱۸</span>عمده‌فروشی و خرده‌فروشی</a>
+        <a href="#s19" class="toc-item"><span class="toc-num">۱۹</span>تبصره ماده ۱۰۰</a>
+        <a href="#s20" class="toc-item"><span class="toc-num">۲۰</span>اظهارنامه پیش‌فرض</a>
+        <a href="#s21" class="toc-item"><span class="toc-num">۲۱</span>رسیدگی مالیاتی</a>
+        <a href="#s22" class="toc-item"><span class="toc-num">۲۲</span>تراکنش‌های بانکی</a>
+        <a href="#s23" class="toc-item"><span class="toc-num">۲۳</span>نرخ صفر</a>
+        <a href="#s24" class="toc-item"><span class="toc-num">۲۴</span>سامانه‌های مالیاتی</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: BASICS ===== -->
+  <section class="lesson-section" id="section-basics">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش اول</span>
+          <h2 class="section-title">مفاهیم پایه مالیات</h2>
+          <p class="section-subtitle">از تعریف مالیات تا انواع آن، اشخاص مشمول، مالیات بر درآمد مشاغل و اظهارنامه مالیاتی.</p>
+        </div>
+        <div class="mascot-stage" data-pose="basicsPoint" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s1" style="margin-bottom:24px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+        </div>
+        <h3 class="card-title">۱. مالیات چیست؟</h3>
+        <p class="card-text">
+          مالیات مبلغی است که افراد و کسب‌وکارها طبق قانون موظف‌اند به دولت پرداخت کنند. دولت از درآمدهای مالیاتی برای تأمین هزینه‌های عمومی کشور، مانند خدمات شهری، آموزش، بهداشت، زیرساخت‌ها و اداره سازمان‌های دولتی استفاده می‌کند.
+          <br><br>
+          به زبان ساده، وقتی یک فرد یا شرکت درآمدی به دست می‌آورد یا فعالیت اقتصادی انجام می‌دهد، ممکن است طبق قوانین مالیاتی موظف باشد بخشی از درآمد یا فعالیت خود را به‌عنوان مالیات پرداخت کند.
+        </p>
+        <div class="example-box">
+          فرض کنید یک فروشگاه پوشاک دارید. از فروش لباس درآمد کسب می‌کنید. بخشی از این درآمد ممکن است مشمول مالیات باشد.
+        </div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s2" style="margin-bottom:24px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="card-title">۲. انواع مالیات</h3>
+        <div class="card-grid" style="margin-top:12px;">
+          <div>
+            <p class="card-text"><strong>الف) مالیات مستقیم</strong></p>
+            <p class="card-text">مالیاتی است که مستقیماً به درآمد یا دارایی افراد و شرکت‌ها مربوط می‌شود. شامل:</p>
+            <ul style="list-style:none;padding:0;margin-top:8px;">
+              <li style="padding:6px 0;font-size:0.85rem;color:var(--text-light);">— <strong>مالیات بر دارایی</strong> — مربوط به داشتن یا انتقال دارایی</li>
+              <li style="padding:6px 0;font-size:0.85rem;color:var(--text-light);">— <strong>مالیات بر درآمد</strong> — مربوط به درآمد حاصل از فعالیت</li>
+            </ul>
+          </div>
+          <div>
+            <p class="card-text"><strong>ب) مالیات غیرمستقیم</strong></p>
+            <p class="card-text">معمولاً هنگام خرید کالا یا استفاده از خدمات مطرح می‌شود. مصرف‌کننده علاوه بر قیمت اصلی، مبلغی بابت مالیات پرداخت می‌کند. مانند مالیات بر ارزش افزوده.</p>
+          </div>
+        </div>
+        <div class="callout callout--info">
+          <div class="callout-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div><strong>نکته حسابداری:</strong> حسابدار باید تشخیص دهد موضوع پرونده مربوط به مالیات بر درآمد است یا مالیات بر ارزش افزوده؛ زیرا تکالیف و نحوه رسیدگی به این دو یکسان نیست.</div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s3">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۳. اشخاص مشمول مالیات؛ ماده ۱ قانون مالیات‌های مستقیم</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>شخص حقیقی:</strong> یعنی یک انسان یا فرد عادی؛ مانند یک مغازه‌دار، کارمند، پزشک یا صاحب کسب‌وکار.</p>
+              <p><strong>شخص حقوقی:</strong> یعنی یک شخصیت قانونی مستقل که معمولاً در قالب شرکت یا مؤسسه ثبت شده است.</p>
+              <p style="margin-top:12px;"><strong>بند ۲ ماده ۱:</strong> شخص حقیقی ایرانی مقیم ایران، نسبت به درآمدهایی که در ایران یا خارج از ایران به دست می‌آورد، مشمول حکم مالیاتی است.</p>
+              <p><strong>بند ۳ ماده ۱:</strong> شخص حقیقی ایرانی مقیم خارج از ایران، نسبت به درآمدی که در داخل ایران به دست می‌آورد مشمول حکم این بند است.</p>
+              <div class="example-box">
+                فرد ایرانی مقیم ایران با فروشگاه در ایران و فعالیت اقتصادی در خارج از ایران: درآمد خارج از کشور نیز در چارچوب این بند قابل بررسی است.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s4">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۴. مالیات بر درآمد مشاغل؛ ماده ۹۳</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>مورد اول:</strong> درآمد اشخاص حقیقی از طریق اشتغال به مشاغل — صاحب فروشگاه، آرایشگر، خیاط، تعمیرکار و…</p>
+              <p style="margin-top:10px;"><strong>مورد دوم:</strong> درآمد شرکت‌های مدنی — به دو نوع اختیاری (با توافق افراد) و قهری (مانند ارث) تقسیم می‌شود.</p>
+              <p style="margin-top:10px;"><strong>مورد سوم:</strong> درآمد حاصل از فعالیت مضاربه — قراردادی که یک نفر سرمایه فراهم می‌کند و دیگری با آن فعالیت اقتصادی انجام می‌دهد و در سود شریک می‌شوند.</p>
+              <div class="callout callout--warning" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div><strong>نکته حسابداری:</strong> در پرونده‌های مشارکتی و مضاربه‌ای، باید مشخص باشد سرمایه متعلق به چه کسی است، چه کسی فعالیت را انجام می‌دهد، قرارداد چه شرایطی دارد و سهم هر شخص چقدر است.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s5">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۵. اظهارنامه مالیاتی چیست؟</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>اظهارنامه یک گزارش رسمی است که مؤدی اطلاعات مالی و اقتصادی خود را طبق فرم و مقررات تعیین‌شده به سازمان امور مالیاتی اعلام می‌کند.</p>
+              <p style="margin-top:8px;"><strong>شامل:</strong> اطلاعات هویتی و مکانی، درآمدها، هزینه‌ها، دارایی‌ها، بدهی‌ها، سرمایه، معافیت‌ها و مالیات.</p>
+              <div class="example-box">
+                <strong>رابطه ساده:</strong> سود = درآمد − هزینه<br>
+                اما سود حسابداری لزوماً برابر درآمد مشمول مالیات نیست؛ زیرا همه هزینه‌های ثبت‌شده از نظر مالیاتی قابل قبول نیستند.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s6">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۶. جرائم مالیاتی (مواد ۱۹۰ و ۱۹۲)</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>الف) جریمه عدم ارسال اظهارنامه؛ ماده ۱۹۲:</strong> معادل ۳۰ درصد مالیات متعلق و غیرقابل‌بخشودگی (طبق یادداشت جزوه).</p>
+              <p style="margin-top:8px;"><strong>ب) جریمه دیرکرد پرداخت مالیات؛ ماده ۱۹۰:</strong> ۲٫۵ درصد به ازای هر ماه تأخیر.</p>
+              <div class="callout callout--danger" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                <div><strong>نکته بسیار مهم:</strong> «عدم ارسال اظهارنامه» و «عدم پرداخت مالیات در موعد مقرر» دو موضوع متفاوت با جرائم متفاوت هستند.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s7">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۷. سال مالیاتی و زمان ارسال اظهارنامه (ماده ۱۵۵)</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>سال مالیاتی:</strong> یک سال شمسی که از اول فروردین شروع و در پایان اسفند همان سال تمام می‌شود.</p>
+              <p style="margin-top:8px;"><strong>مهلت ارسال اظهارنامه مشاغل (ماده ۱۰۰):</strong> طبق یادداشت جزوه، صاحبان مشاغل باید اظهارنامه مربوط به فعالیت شغلی خود را تا پایان خرداد سال بعد تسلیم کنند.</p>
+              <div class="callout callout--warning" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div>مهلت‌های قانونی ممکن است با قوانین یا اطلاعیه‌های جدید تمدید یا تغییر کنند. برای کار واقعی باید مهلت رسمی همان سال بررسی شود.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: GROUPS ===== -->
+  <section class="lesson-section alt" id="section-groups">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش دوم</span>
+          <h2 class="section-title">گروه‌بندی مشاغل</h2>
+          <p class="section-subtitle">آشنایی با ماده ۹۵، گروه‌های اول تا سوم و مبنای گروه‌بندی بر اساس نوع و حجم فعالیت.</p>
+        </div>
+        <div class="mascot-stage" data-pose="groupsDance" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s8">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="card-title">۸. گروه‌بندی مشاغل چیست؟ ماده ۹۵</h3>
+        <p class="card-text">همه کسب‌وکارها از نظر میزان فعالیت، درآمد و نوع تکالیف مالیاتی یکسان نیستند. در قانون مالیات‌های مستقیم و آیین‌نامه اجرایی ماده ۹۵، صاحبان مشاغل بر اساس شرایط مشخصی گروه‌بندی می‌شوند.</p>
+        <div class="card-grid" style="margin-top:16px;">
+          <div style="background:var(--green-soft);border-radius:var(--radius-sm);padding:16px;">
+            <p style="font-weight:700;color:var(--green);margin-bottom:6px;">گروه اول</p>
+            <p class="card-text">تکالیف و الزامات مالیاتی بیشتر؛ نگهداری دفاتر قانونی، ثبت موجودی اول و پایان دوره، تهیه ترازنامه و صورت سود و زیان.</p>
+          </div>
+          <div style="background:rgba(20,54,89,0.06);border-radius:var(--radius-sm);padding:16px;">
+            <p style="font-weight:700;color:var(--navy);margin-bottom:6px;">گروه دوم</p>
+            <p class="card-text">تکالیف ساده‌تر؛ سازمان امور مالیاتی اطلاعات درآمد و هزینه را مبنای مهمی برای بررسی قرار می‌دهد.</p>
+          </div>
+          <div style="background:rgba(184,134,11,0.08);border-radius:var(--radius-sm);padding:16px;">
+            <p style="font-weight:700;color:var(--gold);margin-bottom:6px;">گروه سوم</p>
+            <p class="card-text">ساده‌ترین سطح تکالیف در مقایسه با دو گروه دیگر؛ اما به معنی نداشتن تکلیف مالیاتی نیست.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s9" style="margin-top:20px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۹. مبنای گروه‌بندی مشاغل: نوع فعالیت و حجم فعالیت</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>الف) نوع فعالیت:</strong> برخی مشاغل خاص طبق آیین‌نامه در گروه خاصی قرار می‌گیرند؛ مانند واردکنندگان و صادرکنندگان، صاحبان کارخانه‌ها، هتل‌های سه‌ستاره و بالاتر، بیمارستان‌ها، صرافی‌ها، فروشگاه‌های زنجیره‌ای، مؤسسات حسابرسی و حمل‌ونقل.</p>
+              <p style="margin-top:10px;"><strong>ب) حجم فعالیت:</strong> بر اساس درآمد ابرازی در اظهارنامه دو سال قبل یا درآمد قطعی‌شده تا دی‌ماه سال قبل تعیین می‌شود.</p>
+              <div class="callout callout--info" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+                <div><strong>وظیفه حسابدار:</strong> یکی از اولین کارها در پرونده مالیاتی، بررسی گروه شغلی مؤدی است؛ زیرا تا گروه و تکالیف آن مشخص نشود، نمی‌توان درباره مدارک و گزارش‌های لازم تصمیم گرفت.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: EXEMPTION & RATES ===== -->
+  <section class="lesson-section" id="section-exemption">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش سوم</span>
+          <h2 class="section-title">معافیت‌ها و نرخ مالیات</h2>
+          <p class="section-subtitle">معافیت ماده ۱۰۱، نرخ‌های ماده ۱۳۱، محاسبه پلکانی، تبصره ماده ۱۳۱ و مزایای مشارکت مدنی.</p>
+        </div>
+        <div class="mascot-stage" data-pose="calcBump" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s10" style="margin-bottom:20px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3 class="card-title">۱۰. معافیت مالیاتی ماده ۱۰۱</h3>
+        <p class="card-text">ماده ۱۰۱ درباره معافیت مالیاتی صاحبان مشاغل حقیقی است. قانون برای بعضی از صاحبان مشاغل حقیقی مبلغی را به‌عنوان معافیت در نظر می‌گیرد که از درآمد مشمول مالیات کسر می‌شود.</p>
+        <div class="callout callout--info" style="margin-top:12px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div><strong>نکته بسیار مهم:</strong> معافیت ماده ۱۰۱ از «درآمد مشمول مالیات» کم می‌شود، نه از کل مبلغ فروش یا درآمد خام کسب‌وکار.</div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s11" style="margin-bottom:20px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۱. مبالغ معافیت ماده ۱۰۱ در سال‌های مختلف</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>عملکرد سال</th><th>مبلغ معافیت</th></tr></thead>
+                  <tbody>
+                    <tr><td>۱۴۰۲</td><td>۴۷ میلیون و ۵۰۰ هزار تومان</td></tr>
+                    <tr><td>۱۴۰۳</td><td>۱۰۰ میلیون تومان</td></tr>
+                    <tr><td>۱۴۰۴</td><td>۲۰۰ میلیون تومان</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout--warning" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div>این اعداد مربوط به سال‌های مشخص‌شده در جزوه هستند و نباید برای سال‌های دیگر بدون بررسی آیین‌نامه معتبر استفاده شوند.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s12">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۲. نکات مهم معافیت ماده ۱۰۱ (مشارکت، زوجیت، چند واحد شغلی)</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <ul style="list-style:none;padding:0;">
+                <li style="padding:8px 0;border-bottom:1px solid var(--border);">معافیت از سود (درآمد مشمول مالیات) کسر می‌شود.</li>
+                <li style="padding:8px 0;border-bottom:1px solid var(--border);">در مشارکت مدنی، امکان استفاده از دو معافیت مطرح است (در صورت داشتن شرایط).</li>
+                <li style="padding:8px 0;border-bottom:1px solid var(--border);">معافیت بین شرکای واجد شرایط به‌طور مساوی تقسیم می‌شود.</li>
+                <li style="padding:8px 0;border-bottom:1px solid var(--border);">اگر شرکا زن و شوهر باشند، فقط یک معافیت تعلق می‌گیرد.</li>
+                <li style="padding:8px 0;">شخص دارای چند واحد شغلی، فقط از یک معافیت استفاده می‌کند.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s13" style="margin-top:20px;margin-bottom:20px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        </div>
+        <h3 class="card-title">۱۳. نرخ مالیات ماده ۱۳۱ و محاسبه پلکانی</h3>
+        <p class="card-text">بعد از کسر معافیت‌ها، مالیات مبلغ باقی‌مانده بر اساس نرخ‌های قانونی محاسبه می‌شود. در محاسبه پلکانی، هر قسمت از درآمد با نرخ مخصوص همان قسمت محاسبه می‌شود.</p>
+        <div class="example-box">
+          <strong>مثال پلکانی (اعداد فرضی):</strong><br>
+          تا ۱۰۰ میلیون: ۱۰٪ → ۱۰۰×۱۰٪ = ۱۰ میلیون<br>
+          ۱۰۰ تا ۲۰۰ میلیون: ۱۵٪ → ۱۰۰×۱۵٪ = ۱۵ میلیون<br>
+          بالای ۲۰۰ میلیون: ۲۰٪ → ۵۰×۲۰٪ = ۱۰ میلیون<br>
+          <strong>مجموع مالیات = ۳۵ میلیون تومان</strong>
+        </div>
+        <div class="callout callout--warning" style="margin-top:12px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div>اعداد و نرخ‌های ذکرشده در جزوه آموزشی هستند. برای محاسبه واقعی باید متن معتبر ماده ۱۳۱ و نرخ‌های مربوط به سال عملکرد بررسی شوند.</div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s14">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۴. تبصره ماده ۱۳۱ — کاهش نرخ در صورت افزایش درآمد</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p>اگر درآمد ابرازی مشمول مالیات شخص نسبت به سال گذشته بیش از ۳۵ درصد افزایش داشته باشد، در شرایطی امکان کاهش نرخ مالیات مطرح می‌شود.</p>
+              <p style="margin-top:8px;">به ازای هر ۱۰ درصد افزایش مازاد بر ۳۵ درصد، یک واحد درصد از نرخ مالیات کم می‌شود. حداکثر کاهش پنج واحد درصد است.</p>
+              <p style="margin-top:8px;"><strong>شرایط:</strong> تسویه بدهی مالیاتی سال گذشته + تسلیم به‌موقع اظهارنامه مالیاتی.</p>
+              <div class="callout callout--info" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+                <div>این امتیاز مشروط به شرایط قانونی است و در زمان انجام پرونده واقعی باید اعتبار ماده و بخشنامه مربوط بررسی شود.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s15">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۵. مزایای مشارکت مدنی در محاسبه مالیات</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>مزیت اول:</strong> استفاده از دو معافیت (در صورت داشتن شرایط و عدم رابطه زوجیت و عدم پرونده مالیاتی جداگانه).</p>
+              <p><strong>مزیت دوم:</strong> احتمال استفاده بهتر از تبصره ماده ۱۰۰.</p>
+              <p><strong>مزیت سوم:</strong> کاهش مالیات پرداختی در صورت فراهم بودن شرایط قانونی.</p>
+              <div class="callout callout--danger" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                <div><strong>نتیجه:</strong> صرف اینکه چند نفر با هم یک کسب‌وکار دارند، به معنی بهره‌مندی قطعی از دو معافیت نیست. شرایط قانونی باید بررسی شود.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: INTACODE ===== -->
+  <section class="lesson-section alt" id="section-intacode">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش چهارم</span>
+          <h2 class="section-title">اینتاکد و شناسایی فعالیت اقتصادی</h2>
+          <p class="section-subtitle">آشنایی با اینتاکد، دسته‌بندی فعالیت‌ها، نسبت سود فعالیت و تفاوت عمده‌فروشی و خرده‌فروشی.</p>
+        </div>
+        <div class="mascot-stage" data-pose="scanLook" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s16">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="card-title">۱۶. اینتاکد چیست و چرا مهم است؟</h3>
+        <p class="card-text">اینتاکد شناسه‌ای است که برای مشخص کردن نوع فعالیت اقتصادی مؤدی استفاده می‌شود. سازمان امور مالیاتی باید بداند شخص یا کسب‌وکار دقیقاً چه فعالیتی انجام می‌دهد.</p>
+        <div class="card-grid" style="margin-top:16px;">
+          <div style="background:var(--green-soft);border-radius:var(--radius-sm);padding:14px;">
+            <p style="font-weight:700;color:var(--green);margin-bottom:4px;">تولیدی</p>
+            <p class="card-text">مواد اولیه تهیه و کالای جدید تولید می‌شود. مانند کارخانه پوشاک.</p>
+          </div>
+          <div style="background:rgba(20,54,89,0.06);border-radius:var(--radius-sm);padding:14px;">
+            <p style="font-weight:700;color:var(--navy);margin-bottom:4px;">بازرگانی</p>
+            <p class="card-text">کالا خریداری و سپس فروخته می‌شود. مانند فروشگاه لوازم خانگی.</p>
+          </div>
+          <div style="background:rgba(184,134,11,0.08);border-radius:var(--radius-sm);padding:14px;">
+            <p style="font-weight:700;color:var(--gold);margin-bottom:4px;">خدماتی</p>
+            <p class="card-text">خدمتی به مشتری ارائه می‌شود. مانند مؤسسه حسابداری.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s17" style="margin-top:20px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۷. اطلاعاتی که در اینتاکد اهمیت دارند (نسبت سود فعالیت، سود ناویژه، ارزش افزوده)</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>نوع فعالیت:</strong> تولیدی، بازرگانی یا خدماتی.</p>
+              <p><strong>نسبت سود فعالیت:</strong> ضریبی که برای فعالیت مشخص تعریف می‌شود.</p>
+              <p><strong>نسبت سود ناویژه:</strong> تفاوت فروش خالص و بهای تمام‌شده کالای فروش‌رفته.</p>
+              <p><strong>مشمولیت مالیات بر ارزش افزوده:</strong> وضعیت فعالیت نسبت به این مالیات.</p>
+              <div class="callout callout--warning" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div>صرف مشاهده یک عنوان فعالیت یا کد به معنی تعیین قطعی تمام تکالیف مالیاتی نیست. شرایط واقعی مؤدی و قوانین مربوط باید بررسی شود.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s18" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۱۸. تفاوت عمده‌فروشی و خرده‌فروشی — چرا اهمیت دارد؟</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>عمده‌فروشی:</strong> فروش کالا در حجم بالا به خریداران تجاری یا فروشندگان دیگر برای فروش مجدد.</p>
+              <p><strong>خرده‌فروشی:</strong> فروش کالا به مصرف‌کننده نهایی در حجم کمتر برای مصرف شخصی.</p>
+              <div class="callout callout--danger" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                <div>اگر کسب‌وکاری خرده‌فروشی انجام دهد اما به‌اشتباه عمده‌فروشی معرفی شود، اطلاعات مالیاتی و ضرایب با واقعیت مطابقت نخواهد داشت. انتخاب اینتاکد باید با فعالیت واقعی مطابقت داشته باشد.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: RETURNS & BANKING ===== -->
+  <section class="lesson-section" id="section-returns">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">بخش پنجم</span>
+          <h2 class="section-title">اظهارنامه‌ها، رسیدگی و تراکنش‌های بانکی</h2>
+          <p class="section-subtitle">تبصره ماده ۱۰۰، اظهارنامه پیش‌فرض و اصلاحی، مراحل رسیدگی مالیاتی و تحلیل تراکنش‌های بانکی.</p>
+        </div>
+        <div class="mascot-stage" data-pose="bankCheck" aria-hidden="true"></div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s19" style="margin-bottom:20px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="card-title">۱۹. تبصره ماده ۱۰۰ — روش ساده‌شده برای برخی مشاغل</h3>
+        <p class="card-text">سازمان امور مالیاتی می‌تواند برای بعضی صاحبان مشاغل، با توجه به شرایط قانونی، امکانی در نظر بگیرد که به‌جای ارسال اظهارنامه عادی از روش ساده‌شده تبصره ماده ۱۰۰ استفاده کنند. سازمان با استفاده از اطلاعات موجود، مبلغ مالیات را مشخص می‌کند.</p>
+        <div class="callout callout--danger" style="margin-top:12px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+          <div><strong>مهم‌ترین نکته:</strong> استفاده از تبصره ماده ۱۰۰ به معنی معافیت کامل از مالیات نیست! ممکن است شخص مشمول این روش باشد اما همچنان مالیات مشخصی برای او تعیین شود.</div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s20">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۲۰. اظهارنامه پیش‌فرض و اظهارنامه اصلاحی</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>اظهارنامه پیش‌فرض:</strong> سازمان اطلاعاتی را از فعالیت مؤدی در سامانه بارگذاری می‌کند. مؤدی باید این اطلاعات را با واقعیت فعالیت و مدارک خود مقایسه کند و در صورت نادرست بودن، طبق قانون اصلاح یا پیگیری کند.</p>
+              <p style="margin-top:10px;"><strong>اظهارنامه اصلاحی:</strong> اگر مؤدی بعد از ارسال اظهارنامه متوجه اشتباه در اطلاعات شود، در صورت وجود شرایط و رعایت مهلت‌های قانونی، می‌تواند اظهارنامه اصلاحی ارائه دهد.</p>
+              <div class="callout callout--info" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+                <div>چهار اصطلاح را با هم اشتباه نکنید: اظهارنامه عادی، تبصره ماده ۱۰۰، اظهارنامه پیش‌فرض، اظهارنامه اصلاحی. هرکدام روش و شرایط متفاوتی دارند.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s21" style="margin-top:20px;margin-bottom:20px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3 class="card-title">۲۱. مراحل رسیدگی مالیاتی</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--green-soft);border-radius:var(--radius-sm);">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--green);color:#fff;border-radius:50%;font-size:0.7rem;font-weight:700;flex-shrink:0;">۱</span>
+            <span style="font-size:0.86rem;color:var(--text);">ارسال اظهارنامه یا استفاده از تبصره ماده ۱۰۰</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--green-soft);border-radius:var(--radius-sm);">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--green);color:#fff;border-radius:50%;font-size:0.7rem;font-weight:700;flex-shrink:0;">۲</span>
+            <span style="font-size:0.86rem;color:var(--text);">رسیدگی مالیاتی (بررسی درآمدها، هزینه‌ها و اسناد)</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:rgba(20,54,89,0.07);border-radius:var(--radius-sm);">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--navy);color:#fff;border-radius:50%;font-size:0.7rem;font-weight:700;flex-shrink:0;">۳</span>
+            <span style="font-size:0.86rem;color:var(--text);">صدور برگ تشخیص مالیات</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:rgba(20,54,89,0.07);border-radius:var(--radius-sm);">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--navy);color:#fff;border-radius:50%;font-size:0.7rem;font-weight:700;flex-shrink:0;">۴</span>
+            <span style="font-size:0.86rem;color:var(--text);">ابلاغ برگ تشخیص به مؤدی</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:rgba(184,134,11,0.10);border-radius:var(--radius-sm);">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--gold);color:#fff;border-radius:50%;font-size:0.7rem;font-weight:700;flex-shrink:0;">۵</span>
+            <span style="font-size:0.86rem;color:var(--text);">اعتراض به برگ تشخیص (ماده ۲۳۷) در مهلت قانونی</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card animate-on-scroll" id="s22" style="margin-bottom:20px;">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <h3 class="card-title">۲۲. تراکنش‌های بانکی — هر واریزی درآمد نیست!</h3>
+        <p class="card-text">یکی از مهم‌ترین مباحث کاربردی: هر مبلغی که به حساب بانکی واریز می‌شود، حتماً درآمد شغلی نیست. باید علت و ماهیت هر تراکنش بررسی شود.</p>
+        <div class="card-grid" style="margin-top:14px;">
+          <div style="background:var(--card-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;">
+            <p style="font-size:0.82rem;font-weight:600;color:var(--green);margin-bottom:4px;">درآمد واقعی</p>
+            <p style="font-size:0.8rem;color:var(--text-light);">فروش کالا یا ارائه خدمات</p>
+          </div>
+          <div style="background:var(--card-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;">
+            <p style="font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:4px;">غیردرآمدی</p>
+            <p style="font-size:0.8rem;color:var(--text-light);">انتقال بین حساب‌ها، وام، تنخواه، شارژ ساختمان، کمک بستگان</p>
+          </div>
+        </div>
+        <div class="callout callout--info" style="margin-top:14px;">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div><strong>کاربرد عملی:</strong> برای مبالغ مهم بانکی، تاریخ واریز، مبلغ، حساب مبدأ و مقصد، شخص واریزکننده، علت دریافت و سند مربوط را ثبت و نگهداری کنید.</div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s23">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۲۳. فعالیت‌های دارای نرخ صفر و فعالیت‌های غیرتجاری</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>نرخ صفر:</strong> طبق شرایط قانونی، نرخ مالیات برای درآمد مشمول آن فعالیت صفر در نظر گرفته می‌شود؛ اما لزوماً به معنی نداشتن تمام تکالیف مالیاتی نیست.</p>
+              <p style="margin-top:8px;"><strong>نمونه‌ها:</strong> مشاغل کشاورزی و دامپروری و صیادی، فرش دست‌بافت و صنایع دستی، فعالیت‌های انتشاراتی و مطبوعاتی و قرآنی، فعالیت در مناطق آزاد تجاری، باشگاه‌ها و مؤسسات ورزشی دارای مجوز، مهدکودک‌ها در مناطق کمترتوسعه‌یافته، آموزشگاه‌های فنی‌وحرفه‌ای و مراکز آموزش عالی، مدارس غیردولتی، مؤسسات نگهداری معلولان.</p>
+              <p style="margin-top:10px;"><strong>فعالیت غیرتجاری:</strong> مانند صندوق‌های وام خانگی، شارژ ساختمان و هیئت‌های مذهبی. این مبالغ صرفاً به دلیل جمع‌آوری شدن، درآمد تجاری محسوب نمی‌شوند؛ ماهیت واقعی باید بررسی شود.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion animate-on-scroll" id="s24" style="margin-top:12px;">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">
+            <span>۲۴. ورود به سامانه مالیاتی (My.tax.gov.ir) و تفاوت با سامانه مؤدیان</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <p><strong>ورود به سامانه:</strong> برای اشخاص حقیقی، نام کاربری کد ملی است و رمز عبور از طریق پیامک به شماره ثبت‌شده ارسال می‌شود. در صورت فراموشی، از گزینه «فراموشی رمز عبور» استفاده کنید.</p>
+              <div class="callout callout--danger" style="margin-top:12px;">
+                <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                <div><strong>نکته بسیار مهم:</strong> ورود به سامانه به معنی تشکیل پرونده مالیاتی نیست! تشکیل پرونده فرایندی جداگانه است.</div>
+              </div>
+              <p style="margin-top:10px;"><strong>تفاوت با سامانه مؤدیان:</strong> درگاه مالیاتی برای دسترسی به خدمات و پرونده‌های مالیاتی است، در حالی که سامانه مؤدیان برای انجام تکالیف مربوط به قانون پایانه‌های فروشگاهی و سامانه مؤدیان طراحی شده است. این دو را نباید یکی فرض کرد.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUMMARY ===== -->
+  <section class="lesson-section alt" id="section-summary">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">جمع‌بندی</span>
+          <h2 class="section-title">نکات طلایی جلسه اول</h2>
+          <p class="section-subtitle">۱۰ نکته کلیدی که هر حسابدار مالیاتی باید به خاطر بسپارد.</p>
+        </div>
+        <div class="mascot-stage" data-pose="summaryProud" aria-hidden="true"></div>
+      </div>
+
+      <div class="takeaways animate-on-scroll">
+        <div class="takeaways-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          نکات کلیدی برای شروع کار حسابداری مالیاتی
+        </div>
+        <ul class="takeaways-list">
+          <li>همیشه سال عملکرد پرونده را مشخص کن.</li>
+          <li>قبل از محاسبه مالیات، درآمد مشمول مالیات و معافیت‌ها را جداگانه بررسی کن.</li>
+          <li>بین درآمد حسابداری و درآمد مشمول مالیات تفاوت قائل شو.</li>
+          <li>گروه مالیاتی مؤدی را قبل از بررسی تکالیف مشخص کن.</li>
+          <li>اینتاکد را با فعالیت واقعی کسب‌وکار مطابقت بده.</li>
+          <li>هر واریزی بانکی را درآمد فرض نکن؛ علت و سند آن را بررسی کن.</li>
+          <li>تبصره ماده ۱۰۰ را با معافیت از پرداخت مالیات اشتباه نگیر.</li>
+          <li>رسید ارسال اظهارنامه و پرداخت مالیات را نگهداری کن.</li>
+          <li>ابلاغیه‌های مالیاتی و مهلت‌های قانونی اعتراض را جدی بگیر.</li>
+          <li>هیچ نرخ، نصاب، ضریب یا مهلتی را بدون بررسی مقررات معتبر همان سال استفاده نکن.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout--warning animate-on-scroll" style="margin-top:30px;">
+        <div class="callout-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <strong>هشدار مهم:</strong> این جزوه برای آموزش و ساده‌سازی یادداشت‌های جلسه اول تهیه شده است. ارقام، نرخ‌ها، نصاب‌ها و مهلت‌های ذکرشده در یادداشت‌ها لزوماً مقررات جاری نیستند. پیش از استفاده در پرونده واقعی باید قوانین، آیین‌نامه‌ها و بخشنامه‌های معتبر مربوط به سال عملکرد بررسی شوند.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STUDY MAP ===== -->
+  <section class="lesson-section" id="section-study-map">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">نقشه مطالعه</span>
+          <h2 class="section-title">مسیر پیشنهادی آمادگی امتحان</h2>
+          <p class="section-subtitle">ترتیب مطالعه از مفاهیم پایه به مباحث پیشرفته، همراه با هدف و تمرین هر گام.</p>
+        </div>
+        <div class="mascot-stage" data-pose="studyGuide" aria-hidden="true"></div>
+      </div>
+
+      <div class="study-map animate-on-scroll">
+        <div class="study-step">
+          <div class="study-step-num">۱</div>
+          <div>
+            <h4>مفاهیم پایه <span class="tag">خیلی مهم</span></h4>
+            <p>سرفصل‌های ۱ تا ۷ — هدف: تفاوت مالیات مستقیم/غیرمستقیم، اشخاص مشمول، جرائم ۱۹۰ و ۱۹۲. تمرین: یک مثال عددی برای هر جریمه.</p>
+          </div>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">۲</div>
+          <div>
+            <h4>گروه‌بندی مشاغل <span class="tag">مهم</span></h4>
+            <p>سرفصل‌های ۸ و ۹ — هدف: توضیح مبنای نوع و حجم فعالیت. تمرین: جدول مقایسه‌ای سه گروه.</p>
+          </div>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">۳</div>
+          <div>
+            <h4>معافیت ماده ۱۰۱ <span class="tag">خیلی مهم</span></h4>
+            <p>سرفصل‌های ۱۰ تا ۱۲ — هدف: کسر معافیت از درآمد مشمول و نکات پنج‌گانه. تمرین: نوشتن پنج نکته از حافظه.</p>
+          </div>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">۴</div>
+          <div>
+            <h4>نرخ ماده ۱۳۱ و پلکانی <span class="tag">خیلی مهم</span></h4>
+            <p>سرفصل‌های ۱۳ تا ۱۵ — هدف: محاسبه پلکانی و شرایط تبصره ۱۳۱. تمرین: سه مثال محاسباتی با دست.</p>
+          </div>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">۵</div>
+          <div>
+            <h4>اینتاکد <span class="tag">مهم</span></h4>
+            <p>سرفصل‌های ۱۶ تا ۱۸ — هدف: تطابق اینتاکد با فعالیت واقعی. تمرین: تعیین اینتاکد برای پنج کسب‌وکار.</p>
+          </div>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">۶</div>
+          <div>
+            <h4>اظهارنامه و بانک <span class="tag">مهم</span></h4>
+            <p>سرفصل‌های ۱۹ تا ۲۴ — هدف: تفاوت چهار نوع اظهارنامه، مراحل رسیدگی، تراکنش بانکی. تمرین: سناریوی پنج واریز.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="lesson-section alt" id="section-quiz">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-label">آزمون جامع</span>
+          <h2 class="section-title">خودآزمایی از کل محتوای جلسه اول</h2>
+          <p class="section-subtitle">پاسخ درست را انتخاب کن؛ بازخورد فوری نمایش داده می‌شود.</p>
+        </div>
+        <div class="mascot-stage" data-pose="quizCheer" aria-hidden="true"></div>
+      </div>
+
+      <div class="quiz-item animate-on-scroll">
+        <p class="quiz-q">۱. جریمه عدم ارسال اظهارنامه (ماده ۱۹۲) طبق جزوه چند درصد مالیات متعلق است؟</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-correct="false">۱۰٪</button>
+          <button class="quiz-opt" data-correct="false">۲۰٪</button>
+          <button class="quiz-opt" data-correct="true">۳۰٪</button>
+          <button class="quiz-opt" data-correct="false">۴۰٪</button>
+        </div>
+        <p class="quiz-feedback">طبق یادداشت جزوه، ۳۰٪ مالیات متعلق و غیرقابل‌بخشودگی.</p>
+      </div>
+
+      <div class="quiz-item animate-on-scroll">
+        <p class="quiz-q">۲. معافیت ماده ۱۰۱ از چه چیزی کسر می‌شود؟</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-correct="false">از کل فروش</button>
+          <button class="quiz-opt" data-correct="true">از درآمد مشمول مالیات</button>
+          <button class="quiz-opt" data-correct="false">از هزینه‌های قابل قبول</button>
+          <button class="quiz-opt" data-correct="false">از مالیات پرداختی</button>
+        </div>
+        <p class="quiz-feedback">معافیت از «درآمد مشمول مالیات» کم می‌شود، نه از فروش خام.</p>
+      </div>
+
+      <div class="quiz-item animate-on-scroll">
+        <p class="quiz-q">۳. در مشارکت مدنی که شرکا زن و شوهر هستند، چند معافیت تعلق می‌گیرد؟</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-correct="false">دو</button>
+          <button class="quiz-opt" data-correct="true">یک</button>
+          <button class="quiz-opt" data-correct="false">سه</button>
+          <button class="quiz-opt" data-correct="false">بستگی به درآمد دارد</button>
+        </div>
+        <p class="quiz-feedback">شرکایی که رابطه زوجیت دارند، در حکم یک شریک هستند و فقط یک معافیت می‌گیرند.</p>
+      </div>
+
+      <div class="quiz-item animate-on-scroll">
+        <p class="quiz-q">۴. کدام مورد جزو مراحل رسیدگی مالیاتی نیست؟</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-correct="false">صدور برگ تشخیص</button>
+          <button class="quiz-opt" data-correct="false">ابلاغ برگ تشخیص</button>
+          <button class="quiz-opt" data-correct="true">تشکیل پرونده در سامانه</button>
+          <button class="quiz-opt" data-correct="false">اعتراض ماده ۲۳۷</button>
+        </div>
+        <p class="quiz-feedback">تشکیل پرونده فرایندی جداگانه است و جزو مراحل رسیدگی محسوب نمی‌شود.</p>
+      </div>
+
+      <div class="quiz-item animate-on-scroll">
+        <p class="quiz-q">۵. کدام یک نمونه واریزی غیردرآمدی بانکی است؟</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-correct="false">فروش کالا</button>
+          <button class="quiz-opt" data-correct="true">انتقال بین حساب‌ها</button>
+          <button class="quiz-opt" data-correct="false">ارائه خدمات</button>
+          <button class="quiz-opt" data-correct="false">دریافت وجه بابت فاکتور فروش</button>
+        </div>
+        <p class="quiz-feedback">انتقال بین حساب‌ها، وام، تنخواه، شارژ ساختمان و کمک بستگان غیردرآمدی هستند.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg width="42" height="36" viewBox="0 0 320 250" role="img" aria-label="لوگوی حسابینو">
+          <defs>
+            <path id="foot-tile" d="M 0,-45 C 12.2,-45 19.5,-37.8 27.2,-30 L 44.5,-12.7 C 47,-10.2 47,-6.2 44.5,-3.7 L 3.8,37 C 1.7,39.1 -1.7,39.1 -3.8,37 L -44.5,-3.7 C -47,-6.2 -47,-10.2 -44.5,-12.7 L -27.2,-30 C -19.5,-37.8 -12.2,-45 0,-45 Z" />
+            <linearGradient id="footTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#262B35" /><stop offset="100%" stop-color="#13161C" />
+            </linearGradient>
+            <linearGradient id="footLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#48B865" /><stop offset="100%" stop-color="#258442" />
+            </linearGradient>
+            <linearGradient id="footRight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#143659" /><stop offset="100%" stop-color="#091B30" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(160, 96)">
+            <g transform="translate(0, -47)">
+              <use href="#foot-tile" fill="url(#footTop)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+              <path d="M 0,-12.5 V 6.5 M -9.5,-3 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(-47, 0) rotate(-90)">
+              <use href="#foot-tile" fill="url(#footLeft)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+            </g>
+            <g transform="translate(-50, 0)">
+              <path d="M -7,-7 L 7,7 M 7,-7 L -7,7" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(47, 0) rotate(90)">
+              <use href="#foot-tile" fill="url(#footRight)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+            </g>
+            <g transform="translate(50, 0)">
+              <path d="M -9.5,0 H 9.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+              <circle cx="0" cy="-8.5" r="2.6" fill="#FFFFFF" />
+              <circle cx="0" cy="8.5" r="2.6" fill="#FFFFFF" />
+            </g>
+          </g>
+        </svg>
+        <span>حسابینو</span>
+      </div>
+      <p class="footer-note">مینی‌دوره مالیاتی — جلسه اول: آشنایی با مفاهیم پایه، گروه‌بندی مشاغل، معافیت‌ها، نرخ‌ها، اینتاکد و تراکنش‌های بانکی.</p>
+      <div class="footer-divider"></div>
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);">این محتوا برای آموزش تهیه شده و جایگزین مشاوره مالیاتی تخصصی یا مطالعه قوانین جاری نیست.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const header = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('progressBar');
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      const themeToggle = document.getElementById('themeToggle');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      const animateElements = document.querySelectorAll('.animate-on-scroll');
+      const quizOptions = document.querySelectorAll('.quiz-opt');
+
+      /* ===== THEME ===== */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('hesabino-theme', theme); } catch (e) {}
+      }
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem('hesabino-theme'); } catch (e) {}
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+      themeToggle.addEventListener('click', function() {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+      initTheme();
+
+      /* ===== PROGRESS BAR ===== */
+      function updateProgressBar() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = percent + '%';
+      }
+
+      /* ===== HEADER SCROLL ===== */
+      function handleHeaderScroll() {
+        if (window.scrollY > 10) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }
+
+      /* ===== MOBILE MENU ===== */
+      menuToggle.addEventListener('click', function() {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggle.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (mainNav.classList.contains('open')) {
+            mainNav.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      /* ===== ACCORDION ===== */
+      accordionHeaders.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const item = this.closest('.accordion-item');
+          const isOpen = item.classList.contains('open');
+          const accordion = item.closest('.accordion');
+          accordion.querySelectorAll('.accordion-item').forEach(function(other) {
+            if (other !== item && other.classList.contains('open')) {
+              other.classList.remove('open');
+              const oh = other.querySelector('.accordion-header');
+              if (oh) oh.setAttribute('aria-expanded', 'false');
+            }
+          });
+          item.classList.toggle('open', !isOpen);
+          this.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+        });
+      });
+
+      /* ===== SCROLL SPY ===== */
+      const sections = [];
+      navLinks.forEach(function(link) {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) sections.push({ link: link, target: target });
+        }
+      });
+      function updateActiveNav() {
+        let current = null;
+        const pos = window.scrollY + 120;
+        sections.forEach(function(item) {
+          const rect = item.target.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          if (top <= pos && pos < top + rect.height) current = item;
+        });
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+        if (current) current.link.classList.add('active');
+      }
+
+      /* ===== INTERSECTION OBSERVER ===== */
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) entry.target.classList.add('animated');
+        });
+      }, { root: null, rootMargin: '0px 0px -60px 0px', threshold: 0.1 });
+      animateElements.forEach(function(el) { observer.observe(el); });
+
+      /* ===== SMOOTH SCROLL ===== */
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+          }
+        });
+      });
+
+      /* ===== QUIZ ===== */
+      quizOptions.forEach(function(opt) {
+        opt.addEventListener('click', function() {
+          const item = this.closest('.quiz-item');
+          const options = item.querySelectorAll('.quiz-opt');
+          const feedback = item.querySelector('.quiz-feedback');
+          options.forEach(function(o) {
+            o.classList.remove('correct', 'wrong');
+            o.disabled = true;
+          });
+          if (this.dataset.correct === 'true') {
+            this.classList.add('correct');
+          } else {
+            this.classList.add('wrong');
+            options.forEach(function(o) {
+              if (o.dataset.correct === 'true') o.classList.add('correct');
+            });
+          }
+          if (feedback) feedback.classList.add('show');
+        });
+      });
+
+      /* ===== FRAMELESS ANIMATED MASCOTS (independent SVGs with real pupils + topic motions) ===== */
+      function propMarkup(pose) {
+        if (pose === 'basicsPoint') {
+          return '<g><circle cx="430" cy="145" r="34" fill="#143659"/><text x="430" y="156" text-anchor="middle" fill="#A6E800" font-size="32" font-weight="900">%</text></g>';
+        }
+        if (pose === 'groupsDance') {
+          return '<g transform="translate(402,110)"><rect width="58" height="16" rx="7" fill="#258442"/><rect y="22" width="44" height="16" rx="7" fill="#143659"/><rect y="44" width="32" height="16" rx="7" fill="#D9A93A"/></g>';
+        }
+        if (pose === 'calcBump') {
+          return '<g transform="translate(400,104)"><rect width="64" height="78" rx="14" fill="#0B1330"/><rect x="10" y="12" width="44" height="18" rx="4" fill="#8CD900"/><circle cx="18" cy="46" r="5" fill="#FFFFFF"/><circle cx="32" cy="46" r="5" fill="#FFFFFF"/><circle cx="46" cy="46" r="5" fill="#FFFFFF"/><circle cx="18" cy="62" r="5" fill="#FFFFFF"/><circle cx="32" cy="62" r="5" fill="#FFFFFF"/><circle cx="46" cy="62" r="5" fill="#8CD900"/></g>';
+        }
+        if (pose === 'scanLook') {
+          return '<g transform="translate(422,135)"><circle r="28" fill="rgba(140,217,0,0.16)" stroke="#143659" stroke-width="8"/><line x1="20" y1="20" x2="40" y2="40" stroke="#143659" stroke-width="8" stroke-linecap="round"/></g>';
+        }
+        if (pose === 'bankCheck') {
+          return '<g transform="translate(398,112)"><rect width="70" height="46" rx="10" fill="#143659"/><rect y="10" width="70" height="10" fill="#8CD900"/><rect x="10" y="30" width="22" height="6" rx="3" fill="#FFFFFF" opacity="0.7"/></g>';
+        }
+        if (pose === 'summaryProud') {
+          return '<g transform="translate(428,136)"><circle r="30" fill="#258442"/><path d="M-13 1 L-4 10 L14 -10" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>';
+        }
+        if (pose === 'studyGuide') {
+          return '<g transform="translate(402,110)"><path d="M0 10 C18 0, 32 4, 36 12 L36 62 C32 54, 18 50, 0 60 Z" fill="#143659"/><path d="M72 10 C54 0, 40 4, 36 12 L36 62 C40 54, 54 50, 72 60 Z" fill="#258442"/></g>';
+        }
+        if (pose === 'quizCheer') {
+          return '<polygon points="432,96 443,120 469,123 449,140 455,166 432,152 409,166 415,140 395,123 421,120" fill="#D9A93A"/>';
+        }
+        return '';
+      }
+
+      const mascotNodes = Array.from(document.querySelectorAll('.mascot-stage'));
+      const mascots = mascotNodes.map(function(el, idx) {
+        const pose = el.dataset.pose || 'waveJump';
+        const uid = 'hm' + idx;
+        el.innerHTML =
+          '<svg viewBox="0 0 500 500" aria-hidden="true">' +
+            '<defs>' +
+              '<clipPath id="' + uid + '-el"><circle cx="204" cy="228" r="54"/></clipPath>' +
+              '<clipPath id="' + uid + '-er"><circle cx="314" cy="224" r="50"/></clipPath>' +
+            '</defs>' +
+            '<ellipse class="sh" cx="250" cy="456" rx="112" ry="15" fill="rgba(15,28,46,0.12)"/>' +
+            '<g class="prop" style="transform-origin:430px 140px;">' + propMarkup(pose) + '</g>' +
+            '<g class="ch" style="transform-origin:250px 440px;">' +
+              '<g class="ll" style="transform-origin:204px 390px;">' +
+                '<path d="M185 385 C180 415, 165 432, 165 442 C165 452, 232 454, 234 440 C236 425, 224 405, 222 385 Z" fill="#6BB800"/>' +
+                '<path d="M150 438 C150 422, 178 412, 204 415 C224 418, 236 428, 234 440 C232 452, 195 454, 170 450 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="lr" style="transform-origin:296px 390px;">' +
+                '<path d="M278 385 C276 405, 264 425, 266 440 C268 454, 335 452, 335 442 C335 432, 320 415, 315 385 Z" fill="#6BB800"/>' +
+                '<path d="M266 440 C264 428, 276 418, 296 415 C322 412, 350 422, 350 438 C350 452, 305 454, 266 440 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="ar" style="transform-origin:392px 286px;">' +
+                '<path d="M398 274 C432 280, 456 305, 458 330 C460 344, 446 354, 434 348 C427 344, 424 338, 420 344 C414 352, 398 348, 400 334 C402 320, 402 308, 390 298 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="al" style="transform-origin:126px 282px;">' +
+                '<path d="M126 266 C100 258, 92 238, 92 222 C92 210, 82 200, 74 205 C67 209, 68 220, 71 226 C63 218, 52 215, 47 222 C42 230, 48 242, 57 246 C48 246, 38 252, 40 262 C42 273, 56 277, 68 273 C78 288, 98 296, 128 296 Z" fill="#8CD900"/>' +
+              '</g>' +
+              '<g class="bd" style="transform-origin:250px 395px;">' +
+                '<g class="tf" style="transform-origin:255px 115px;">' +
+                  '<path d="M227 120 C222 100, 232 86, 245 88 C254 89, 258 96, 260 105 C265 90, 276 78, 290 80 C302 82, 306 96, 298 112 C294 119, 290 124, 286 126 Z" fill="#8CD900"/>' +
+                '</g>' +
+                '<path d="M250 112 C162 112, 108 184, 108 292 C108 378, 165 408, 250 408 C335 408, 398 378, 398 292 C398 184, 342 112, 250 112 Z" fill="#8CD900"/>' +
+                '<path d="M111 280 C112 372, 168 408, 250 408 C332 408, 394 374, 398 282 C382 355, 330 388, 250 388 Z" fill="#70B800"/>' +
+                '<path class="bl" style="transform-origin:200px 168px;" d="M178 178 C190 160, 212 156, 224 162 C230 165, 228 174, 220 173 C210 172, 196 176, 186 186 Z" fill="#0B1330"/>' +
+                '<path class="br" style="transform-origin:315px 160px;" d="M292 162 C302 150, 326 150, 338 164 C342 169, 336 176, 330 172 C320 164, 306 164, 298 170 Z" fill="#0B1330"/>' +
+                '<circle cx="204" cy="228" r="54" fill="#FFFFFF"/>' +
+                '<g clip-path="url(#' + uid + '-el)">' +
+                  '<g class="pl" style="transform-origin:204px 228px;">' +
+                    '<circle cx="206" cy="230" r="30" fill="#0B1330"/>' +
+                    '<circle cx="218" cy="216" r="10" fill="#FFFFFF"/>' +
+                    '<circle cx="195" cy="244" r="4.5" fill="#FFFFFF" opacity="0.65"/>' +
+                  '</g>' +
+                  '<rect class="lid-l" x="145" y="168" width="118" height="120" fill="#8CD900" transform="translate(0,-122)"/>' +
+                '</g>' +
+                '<circle cx="314" cy="224" r="50" fill="#FFFFFF"/>' +
+                '<g clip-path="url(#' + uid + '-er)">' +
+                  '<g class="pr" style="transform-origin:314px 224px;">' +
+                    '<circle cx="312" cy="226" r="28" fill="#0B1330"/>' +
+                    '<circle cx="323" cy="213" r="9.5" fill="#FFFFFF"/>' +
+                    '<circle cx="302" cy="240" r="4.2" fill="#FFFFFF" opacity="0.65"/>' +
+                  '</g>' +
+                  '<rect class="lid-r" x="258" y="168" width="112" height="114" fill="#8CD900" transform="translate(0,-118)"/>' +
+                '</g>' +
+                '<g class="mt" style="transform-origin:265px 288px;">' +
+                  '<path d="M242 276 C258 282, 276 280, 286 271 C293 265, 298 274, 292 288 C286 302, 266 308, 250 300 Z" fill="#0B1330"/>' +
+                  '<path d="M254 299 C258 288, 276 286, 282 295 C274 303, 262 304, 254 299 Z" fill="#FF3D68"/>' +
+                '</g>' +
+              '</g>' +
+            '</g>' +
+          '</svg>';
+
+        return {
+          el: el,
+          pose: pose,
+          seed: idx * 1.4,
+          ch: el.querySelector('.ch'),
+          bd: el.querySelector('.bd'),
+          al: el.querySelector('.al'),
+          ar: el.querySelector('.ar'),
+          ll: el.querySelector('.ll'),
+          lr: el.querySelector('.lr'),
+          tf: el.querySelector('.tf'),
+          pl: el.querySelector('.pl'),
+          pr: el.querySelector('.pr'),
+          lidL: el.querySelector('.lid-l'),
+          lidR: el.querySelector('.lid-r'),
+          mt: el.querySelector('.mt'),
+          prop: el.querySelector('.prop')
+        };
+      });
+
+      function tickMascots(now) {
+        const t = now / 1000;
+        for (let i = 0; i < mascots.length; i++) {
+          const m = mascots[i];
+          const p = t + m.seed;
+          let cx = 0, cy = 0, cs = 1, bRot = 0, aL = 0, aR = -20, lL = 0, lR = 0;
+          let tRot = 0, px = 0, py = 0, blink = 0, mSY = 1, propRot = 0;
+
+          if (m.pose === 'waveJump') {
+            const j = Math.abs(Math.sin(p * 4.5));
+            cy = -j * 34; aL = -35 + Math.sin(p * 12) * 32; aR = -30 + Math.cos(p * 6) * 14;
+            lL = -j * 12; lR = j * 12; tRot = Math.sin(p * 10) * 14; px = Math.sin(p * 3) * 9; mSY = 1.18;
+          } else if (m.pose === 'basicsPoint') {
+            cy = -Math.abs(Math.sin(p * 3.1)) * 12; aR = -88 + Math.sin(p * 6) * 15;
+            px = 14; py = -4; tRot = Math.sin(p * 5) * 9; propRot = Math.sin(p * 4) * 12;
+          } else if (m.pose === 'groupsDance') {
+            const g = Math.sin(p * 6.8);
+            cx = g * 24; cy = -Math.abs(Math.cos(p * 6.8)) * 15; bRot = g * 10;
+            aL = g > 0 ? -42 : 12; aR = g < 0 ? -64 : 10; lL = g > 0 ? -14 : 0; lR = g < 0 ? 14 : 0; px = g * 10;
+          } else if (m.pose === 'calcBump') {
+            const burst = Math.sin(p * 2.2) > 0.25;
+            cs = burst ? 1.15 : 0.96; cx = burst ? Math.sin(p * 40) * 7 : 0; cy = burst ? 10 : -8;
+            aL = burst ? -45 : 8; aR = burst ? -68 : -15; mSY = burst ? 1.38 : 0.72; px = Math.cos(p * 8) * 9;
+          } else if (m.pose === 'scanLook') {
+            px = Math.sin(p * 5.2) * 18; py = Math.cos(p * 2.6) * 6;
+            const shock = Math.sin(p * 1.6) > 0.74;
+            cy = shock ? -32 : 4; blink = shock ? 0 : (Math.sin(p * 2.4) > 0.94 ? 1 : 0); aR = shock ? -65 : -10;
+            propRot = Math.sin(p * 4.2) * 14;
+          } else if (m.pose === 'bankCheck') {
+            cy = 12; cs = 1.05; bRot = Math.sin(p * 2) * 5; aL = 18; aR = -12;
+            px = -10; py = 8; blink = (Math.sin(p * 2.1) > 0.94) ? 1 : 0; mSY = 0.68;
+          } else if (m.pose === 'summaryProud') {
+            const j = Math.abs(Math.sin(p * 3.8));
+            cy = -j * 18; bRot = Math.sin(p * 3.8) * 4; aL = -24; aR = -48 + Math.sin(p * 6) * 14;
+            propRot = Math.sin(p * 4.5) * 10; mSY = 1.22;
+          } else if (m.pose === 'studyGuide') {
+            cy = -Math.abs(Math.sin(p * 2.8)) * 10; bRot = Math.sin(p * 2.8) * 5;
+            aL = -10; aR = -52 + Math.sin(p * 4.5) * 12; px = 12; py = 6; propRot = Math.sin(p * 3.2) * 8;
+          } else {
+            const j = Math.abs(Math.sin(p * 5.5));
+            cy = -j * 28; aL = -55 + Math.sin(p * 10) * 16; aR = -65 - Math.sin(p * 10) * 16;
+            propRot = Math.sin(p * 8) * 18; mSY = 1.3;
+          }
+
+          if (blink === 0 && Math.sin(p * 1.15) > 0.975) blink = 1;
+
+          m.ch.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(' + cs + ')';
+          m.bd.style.transform = 'rotate(' + bRot + 'deg)';
+          m.al.style.transform = 'rotate(' + aL + 'deg)';
+          m.ar.style.transform = 'rotate(' + aR + 'deg)';
+          m.ll.style.transform = 'rotate(' + lL + 'deg)';
+          m.lr.style.transform = 'rotate(' + lR + 'deg)';
+          m.tf.style.transform = 'rotate(' + tRot + 'deg)';
+          m.pl.style.transform = 'translate(' + px + 'px,' + py + 'px)';
+          m.pr.style.transform = 'translate(' + px + 'px,' + py + 'px)';
+          m.lidL.setAttribute('transform', 'translate(0,' + (-122 + blink * 122) + ')');
+          m.lidR.setAttribute('transform', 'translate(0,' + (-118 + blink * 118) + ')');
+          m.mt.style.transform = 'scale(1,' + mSY + ')';
+          if (m.prop) m.prop.style.transform = 'rotate(' + propRot + 'deg)';
+        }
+        requestAnimationFrame(tickMascots);
+      }
+      requestAnimationFrame(tickMascots);
+
+      /* ===== SCROLL HANDLER ===== */
+      let ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(function() {
+            updateProgressBar();
+            handleHeaderScroll();
+            updateActiveNav();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ===== INITIAL ===== */
+      updateProgressBar();
+      handleHeaderScroll();
+      updateActiveNav();
+
+      /* ===== RESIZE ===== */
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          if (window.innerWidth > 900 && mainNav.classList.contains('open')) {
+            mainNav.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+          updateProgressBar();
+          updateActiveNav();
+        }, 200);
+      });
+
+      /* ===== ESC KEY ===== */
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+          mainNav.classList.remove('open');
+          menuToggle.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
